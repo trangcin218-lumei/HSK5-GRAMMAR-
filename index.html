@@ -1,253 +1,296 @@
 <!DOCTYPE html>
-<html lang="vi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>HSK5 Corner</title>
+<title>HSK5 · Learn Chinese</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Nunito:wght@500;700;800&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
 <style>
-:root{--p:#d98fa3;--p2:#b76e84;--soft:#f9e8ed;--line:#eadbe0;--ink:#4a3f47;--mute:#8b8189;--ok:#5a9e8a;--bad:#c9697b;--g1:#e9c3cf;--g2:#c9a0b0;--g3:#9a8c94}
+:root{--blue:#2d54a6;--btn:#2f6fd6;--btn2:#1f55b5;--ink:#22324f;--mute:#6a7a96;--line:#d3e0f4;--soft:#eaf1fc;--ok:#2f9e7f;--bad:#d0566b}
 *{box-sizing:border-box}
-body{margin:0;min-height:100vh;background:linear-gradient(160deg,#f7f0f2,#ece3e7);color:var(--ink);font:500 16px/1.6 "Plus Jakarta Sans","Noto Sans SC",system-ui,sans-serif}
-.zh,b.zh{font-family:"Noto Sans SC","Plus Jakarta Sans",sans-serif}
+body{margin:0;min-height:100vh;color:var(--ink);font:600 16px/1.6 Nunito,"Noto Sans SC",system-ui,sans-serif;background:linear-gradient(180deg,#dfeafa 0,#f1f6fe 38%,#e4eefb 100%) fixed}
+.zh,b.zh{font-family:"Noto Sans SC",Nunito,sans-serif}
 button{font:inherit;color:inherit;cursor:pointer}button[hidden]{display:none}
-.top{display:flex;align-items:center;gap:18px;padding:12px 22px;background:rgba(255,255,255,.85);border-bottom:3px solid #eed9e0;position:sticky;top:0;z-index:5;flex-wrap:wrap}
-.brand{display:flex;align-items:center;gap:10px}.brand img{width:44px;height:44px;border-radius:12px}
-.brand b{display:block;font-size:1.25rem;font-weight:800;line-height:1.2;color:var(--p2)}.brand small{color:var(--mute);font-size:.78rem}
-#nav{display:flex;gap:6px;flex-wrap:wrap}
-#nav button{padding:9px 16px;border:0;border-radius:999px;background:transparent;font-weight:700;color:var(--ink)}
-#nav button:hover{background:var(--soft)}
-#nav button.on{background:var(--p);color:#fff;box-shadow:0 3px 0 var(--p2)}
-main{max-width:1100px;margin:0 auto;padding:24px 16px 60px}
-.card{background:#fff;border:1px solid var(--line);border-radius:26px;padding:22px;box-shadow:0 6px 22px #b76e8414}
-.hero{display:flex;gap:24px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:linear-gradient(135deg,#f4e4ea,#e9e4ee);border:3px solid #fff;border-radius:30px;padding:30px}
-.hero h2{font-size:2.3rem;line-height:1.2;margin:0 0 10px;font-weight:800;color:#5a3f4c}.hero h2 span{color:var(--p2)}
-.hero p{margin:0 0 18px;color:#6f6068;max-width:420px}
-.bub{background:#fff;border:2px solid var(--line);border-radius:999px;padding:8px 18px;font-weight:700;text-align:center;margin-bottom:12px}
-.stack{text-align:center}.stack div{margin:0 auto 6px;padding:10px 0;border-radius:8px;color:#fff;font-weight:800;letter-spacing:.06em}
-.stack svg{width:84px;height:84px;display:block;margin:6px auto}
-.pri{padding:12px 26px;border:0;border-radius:999px;background:var(--p);color:#fff;font-weight:700;box-shadow:0 4px 0 var(--p2)}
+.top{display:flex;align-items:center;gap:16px;padding:12px 24px;background:rgba(255,255,255,.75);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:10px;margin-right:8px}.brand svg{width:42px;height:42px}
+.brand b{display:block;font-size:1.35rem;font-weight:800;color:var(--blue);line-height:1.1}.brand small{color:var(--mute);font-size:.8rem}
+#nav{display:flex;gap:8px;flex:1;flex-wrap:wrap}
+#nav button{padding:9px 16px;border:1px solid var(--line);border-radius:999px;background:#fff;font-weight:700;color:var(--ink)}
+#nav button.on{background:linear-gradient(#3b7be6,var(--btn2));border-color:transparent;color:#fff;box-shadow:0 3px 10px #2f6fd655}
+#me{width:42px;height:42px;border-radius:50%;border:0;background:var(--btn2);color:#fff;font-size:1.2rem}
+main{max-width:1100px;margin:0 auto;padding:22px 16px 60px}
+.card{background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 8px 24px #3e69b414}
+.hero{position:relative;text-align:center;padding:34px 16px 22px;overflow:hidden;border-radius:26px;background:linear-gradient(#e6effc,#f3f7fe)}
+.hero svg.sc{position:absolute;inset:0;width:100%;height:100%}.hero>*:not(svg){position:relative}
+.hero h1{margin:0;font:400 clamp(4rem,12vw,7rem)/1 "Kaushan Script",cursive;color:var(--blue);text-shadow:2px 3px 0 #c8d8f3}
+.hero p{margin:6px 0 0;font:400 clamp(1.3rem,3.5vw,2rem) "Kaushan Script",cursive;color:var(--btn)}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:22px 0}
+.feat{text-align:center;padding:20px 16px}.feat .ic{width:84px;height:84px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;font-size:40px;background:linear-gradient(#f4f8ff,#dde9fb)}
+.feat h3{margin:4px 0;color:var(--blue)}.feat p{margin:0 0 14px;color:var(--mute);font-size:.92rem}
+.pri{padding:11px 22px;border:0;border-radius:999px;background:linear-gradient(#3b7be6,var(--btn2));color:#fff;font-weight:800;box-shadow:0 4px 10px #2f6fd650}
 .pri:disabled{opacity:.4;box-shadow:none;cursor:default}
-.sec{padding:11px 20px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-weight:700}
-.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin:22px 0}
-.feat{text-align:center;padding:22px 16px}.feat .ic{width:64px;height:64px;border-radius:50%;margin:0 auto 10px;display:grid;place-items:center;font-size:28px;background:var(--soft)}
-.feat h3{margin:4px 0;color:#5a3f4c}.feat p{margin:0 0 12px;color:var(--mute);font-size:.92rem}
-.corner{display:flex;gap:18px;align-items:center}
-.av{width:78px;height:78px;border-radius:22px;background:var(--soft);display:grid;place-items:center;font-size:42px;flex:none}
-.corner>div:last-child{flex:1}.corner h2{margin:0 0 6px;font-size:1.4rem;font-weight:800}
-.lv{display:flex;justify-content:space-between;font-size:.85rem;font-weight:700}
-.bar{height:12px;background:#ece6e9;border-radius:8px;overflow:hidden;margin-top:6px}
-.bar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,#d98fa3,#e8c9a8);transition:width .4s}
-.quote{margin-top:16px;display:flex;gap:14px;align-items:center;border:1.5px dashed var(--line);background:#fcf6f8;border-radius:16px;padding:14px}
-.quote div{flex:1}.quote b{display:block;font-weight:800}.quote small{color:var(--mute);font-weight:700}
-.quote button{flex:none;width:42px;height:42px;border:0;border-radius:12px;background:var(--soft);color:var(--p2);font-size:1.2rem}
-h2.pg{margin:0 0 4px;color:#5a3f4c}p.sub{margin:0 0 16px;color:var(--mute)}
+.sec{padding:10px 20px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-weight:700}
+.banner{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:center}
+.pandaw{display:flex;align-items:center;gap:14px}.panda{font-size:74px;line-height:1}
+.banner h2{margin:0;font:400 2.4rem "Kaushan Script",cursive;color:var(--blue)}.banner p{margin:0;font:400 1.3rem "Kaushan Script",cursive;color:var(--btn)}
+.prog{display:flex;gap:16px;align-items:center;border-left:2px solid var(--line);padding-left:18px}
+.ring{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;flex:none;background:conic-gradient(var(--btn) calc(var(--p)*1%),#dfe8f6 0)}
+.ring span{width:72px;height:72px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:800;font-size:1.2rem}
+.pbar{height:10px;background:#dfe8f6;border-radius:6px;overflow:hidden;margin:6px 0}.pbar i{display:block;height:100%;background:var(--btn);border-radius:6px}
+.bar{height:10px;background:#dfe8f6;border-radius:6px;overflow:hidden;margin:6px 0 10px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#5b96ee,#2f6fd6);transition:width .3s}
+h2.pg{margin:0 0 4px;color:var(--blue)}p.sub{margin:0 0 16px;color:var(--mute)}
 .levels{display:grid;grid-template-columns:repeat(4,minmax(230px,1fr));gap:14px;overflow-x:auto;padding-bottom:8px}
-.lvcol{background:#fff;border:1px solid var(--line);border-radius:22px;padding:14px}
-.lvcol h3{margin:2px 4px 10px;font-size:.95rem;color:#fff;background:var(--c);border-radius:12px;padding:8px 12px}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px}
-.item{width:100%;display:flex;gap:10px;align-items:center;text-align:left;background:#fff;border:1px solid var(--line);border-radius:16px;padding:12px 14px;margin-bottom:8px;transition:transform .12s,box-shadow .12s}
-.grid .item{margin:0;align-items:flex-start}
-.item:hover{transform:translateY(-2px);box-shadow:0 6px 16px #b76e8422}
-.item .t{flex:1;font-weight:700;line-height:1.35}.item .t small{display:block;color:var(--mute);font-weight:500}.item>small{color:var(--mute);font-weight:700}
-.ico{width:32px;height:32px;border-radius:10px;background:var(--soft);display:grid;place-items:center;flex:none}
-.ghost{border:0;background:none;color:var(--p2);font-weight:700;padding:4px 0;margin-bottom:12px}
-.wrap{max-width:760px;margin:0 auto}
+.lvcol{background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:20px;padding:14px}
+.lvcol h3{margin:2px 0 10px;font-size:.95rem;color:#fff;background:var(--c);border-radius:12px;padding:8px 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:12px}
+.item{width:100%;display:flex;gap:10px;align-items:center;text-align:left;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin-bottom:8px;transition:transform .12s,box-shadow .12s}
+.item:hover{transform:translateY(-2px);box-shadow:0 6px 14px #3e69b422}
+.item .t{flex:1;font-weight:700;line-height:1.3}.item .t small{display:block;color:var(--mute);font-weight:600}.item>small{color:var(--mute);font-weight:700}
+.ico{width:30px;height:30px;border-radius:9px;background:var(--soft);display:grid;place-items:center;flex:none}
+.ucard{background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:18px;padding:14px}
+.ucard>b{display:block;color:var(--blue)}.ucard>span{display:block;color:var(--mute);font-size:.9rem;margin-bottom:10px}.ucard .item{margin:0 0 6px;padding:8px 12px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.rc{min-width:44px;padding:6px 8px;border:1px solid var(--line);background:#fff;border-radius:10px;font:700 1.3rem "Noto Sans SC",sans-serif}
+.rc:hover,.rc.on{background:var(--btn);color:#fff}
+.rd{margin:12px 0;padding:12px 16px;border-radius:14px;background:var(--soft);min-height:50px}
+.rh{margin:14px 0 6px;color:var(--blue);font-size:.95rem}
+.ghost{border:0;background:none;color:var(--btn);font-weight:800;padding:4px 0;margin-bottom:12px}
+.wrap{max-width:780px;margin:0 auto}
 .meta{display:flex;justify-content:space-between;font-weight:800;margin-bottom:4px}.meta span{color:var(--mute);font-size:.9rem}
-.card h3{margin:16px 0 6px;color:var(--p2)}
+.card h3{margin:16px 0 6px;color:var(--blue)}
 .pat{font:700 1.3rem "Noto Sans SC",sans-serif;background:var(--soft);border-radius:14px;padding:14px 16px}
-.ex{background:var(--soft);border-left:5px solid var(--p);border-radius:10px;padding:12px 16px}
+.ex{background:var(--soft);border-left:5px solid var(--btn);border-radius:10px;padding:12px 16px}
 .ex .zh{font-size:1.45rem}.ex small{display:block;color:var(--mute)}
 ul{padding-left:20px}li{margin-bottom:6px}
-table{width:100%;border-collapse:collapse}td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}td:first-child{font:700 1.25rem "Noto Sans SC",sans-serif;white-space:nowrap}td:nth-child(2){color:var(--p2);font-weight:700;white-space:nowrap}td:nth-child(3){font-size:.9rem;color:var(--mute)}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse}td,th{padding:7px 8px;border-bottom:1px solid var(--line);vertical-align:top;text-align:left}th{color:var(--mute);font-size:.8rem;text-transform:uppercase}
+td.w{font:700 1.25rem "Noto Sans SC",sans-serif;white-space:nowrap}td.w small{display:block;font-size:.8rem;color:var(--mute);font-weight:500}td.p{color:var(--btn);white-space:nowrap}td.m{font-size:.92rem}td.x{font-size:.85rem;color:var(--mute)}
 .pass{background:var(--soft);border-radius:14px;padding:14px 16px;font:500 1.1rem/1.9 "Noto Sans SC",sans-serif;margin:10px 0}
-.q{font-size:1.1rem;font-weight:700;margin:14px 0 12px}
+.q{font-size:1.1rem;font-weight:800;margin:14px 0 12px}
 .o{display:block;width:100%;text-align:left;margin-bottom:8px;padding:12px 16px;border:1.5px solid var(--line);border-radius:14px;background:#fff}
-.o:hover{background:var(--soft)}
-.o.ok{background:var(--ok);border-color:var(--ok);color:#fff}.o.bad{background:var(--bad);border-color:var(--bad);color:#fff}
+.o:hover{background:var(--soft)}.o.ok{background:var(--ok);border-color:var(--ok);color:#fff}.o.bad{background:var(--bad);border-color:var(--bad);color:#fff}
 .fill{display:flex;gap:8px}.fill input{flex:1;padding:11px 14px;border:1.5px solid var(--line);border-radius:14px;font:inherit;font-size:1.1rem}
 .ans{min-height:56px;border:2px dashed var(--line);border-radius:14px;padding:8px;margin-bottom:10px;display:flex;flex-wrap:wrap;gap:8px}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chips button,.ans button{padding:6px 14px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-size:1.2rem}
-.fb{min-height:1.6em;margin:10px 0 0;font-weight:700}.lock{pointer-events:none}
+.cp{display:flex;flex-wrap:wrap;gap:8px}.cp button,.ans button{padding:6px 14px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-size:1.2rem}
+.fb{min-height:1.6em;margin:10px 0 0;font-weight:800}.lock{pointer-events:none}
 .nav{display:flex;justify-content:flex-end;margin-top:20px;gap:10px}.nav #pv{margin-right:auto}
 .big{font-size:3rem;text-align:center;margin:10px 0 0}.score{text-align:center;font-size:1.4rem;font-weight:800}
-.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}.stats .card{text-align:center}.stats b{display:block;font-size:1.8rem;color:var(--p2)}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}.stats .card{text-align:center}.stats b{display:block;font-size:1.8rem;color:var(--btn)}
 footer{margin-top:26px;font-size:.85rem;color:var(--mute);text-align:center}
-@media(max-width:600px){.hero h2{font-size:1.7rem}.levels{grid-template-columns:repeat(4,80%)}}
+@media(max-width:700px){.banner{grid-template-columns:1fr}.prog{border-left:0;padding-left:0}.levels{grid-template-columns:repeat(4,82%)}}
 </style>
 </head>
 <body>
-<div class="top"><div class="brand"><img src="favicon.svg" alt=""><div><b>HSK5 Corner</b><small>Học · Luyện · Tiến bộ</small></div></div><nav id="nav"></nav></div>
+<div class="top"><div class="brand"><svg viewBox="0 0 48 48"><path d="M24 12c-4-3-10-3-16-1v26c6-2 12-2 16 1 4-3 10-3 16-1V11c-6-2-12-2-16 1z" fill="#e8f0fd" stroke="#2d54a6" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 12v26" stroke="#2d54a6" stroke-width="2.5"/></svg><div><b>HSK5</b><small>Learn Chinese</small></div></div><nav id="nav"></nav><button id="me" type="button" aria-label="My progress">👤</button></div>
 <main><div id="view"></div>
-<footer>Mỗi câu đúng ở lần thử đầu được 1 điểm, đủ 20 điểm thì lên 1 cấp. Tiến độ được lưu trên trình duyệt của bạn.</footer></main>
+<footer>Every question answered correctly on the first try earns a point. Your progress is saved in this browser.</footer></main>
 <script src="grammar.js"></script>
-<script src="exercises.js"></script>
 <script src="vocab.js"></script>
+<script src="radicals.js"></script>
 <script src="reading.js"></script>
 <script>
-const D=window.D,U=window.U,R=window.R,EXR=window.EX;
-const STAGES=["Nền tảng · HSK 1–2","Sơ trung cấp · HSK 3","Trung cấp · HSK 4","Nâng cao · HSK 5"];
-const QUOTES=[["Một ngôn ngữ khác là một cách nhìn cuộc sống khác.","Federico Fellini"],["学而时习之，不亦说乎？ (Học rồi thường xuyên ôn tập, chẳng vui sao?)","Khổng Tử"],["千里之行，始于足下。 (Hành trình ngàn dặm bắt đầu từ một bước chân.)","Lão Tử"],["不积跬步，无以至千里。 (Không tích từng bước nhỏ thì không thể đi ngàn dặm.)","Tuân Tử"]];
-const KEY="hsk5-corner";
-let st={sc:{},fin:{}},tab="h",cur=null,step=0,res=[],cache={},qi=0;
+const D=window.D,U=window.U,R=window.R;
+const STAGES=["Foundation · HSK 1–2","Pre-intermediate · HSK 3","Intermediate · HSK 4","Advanced · HSK 5"];
+const POS={n:"noun",v:"verb",a:"adjective",d:"adverb",c:"conjunction",p:"preposition",q:"measure word",r:"pronoun",m:"numeral"};
+const KEY="hsk5-corner-v2";
+let st={sc:{},fin:{}},tab="h",cur=null,step=0,res=[],cache={};
 try{st=JSON.parse(localStorage.getItem(KEY))||st}catch(e){}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}};
-const $=i=>document.getElementById(i);
+const $=i=>document.getElementById(i),rnd=n=>Math.floor(Math.random()*n);
 const sh=a=>a.map(x=>[Math.random(),x]).sort((p,q)=>p[0]-q[0]).map(p=>p[1]);
 const uniq=a=>[...new Set(a)];
-const PUN=/[。，？！、,.?!\s“”]/g;
-const norm=s=>s.replace(PUN,"");
+const PUN=/[。，？！、,.?!\s“”]/g,norm=s=>s.replace(PUN,"");
+const b=s=>`<b class="zh">${s}</b>`;
+function mc(p,c,pool){const o=sh([c,...sh(uniq(pool).filter(x=>x&&x!=c)).slice(0,3)]);return["c",p,o,o.indexOf(c)]}
 
-// ---------- Góc học ----------
-function corner(){
-  if(!$("av"))return;
-  const xp=Object.keys(st.sc).length,lv=1+Math.floor(xp/20),r=xp%20;
-  $("av").textContent=["🥚","🐣","🐥","🐤","🐓","🦚"][Math.min(lv-1,5)];
-  $("lv").textContent="Lv."+lv;$("xp").textContent=r+"/20 điểm";
-  $("xpbar").style.width=(r/20*100)+"%";
-}
-function quote(){const q=QUOTES[qi++%QUOTES.length];$("qt").textContent="“"+q[0]+"”";$("qa").textContent="— "+q[1]}
+// ---------- Radical data ----------
+const RL=[];
+Object.keys(RAD).forEach(s=>RAD[s].split("\n").forEach(l=>{const [c,py,m,ex]=l.split("|"),mm=c.match(/^(.)\((.+)\)$/);
+  RL.push({s:+s,c:mm?c[0]+" "+mm[2]:c,ch:mm?[mm[1],mm[2]]:[c],py,m,ex:ex.split(" ")})}));
+const RG=[[1,2],[3],[4],[5],[6],[7],[8,9],[10,11,12,13,14,15,16,17]];
+const rgs=g=>RL.filter(r=>RG[g].includes(r.s));
+const rgt=g=>RG[g].length>1?RG[g][0]+"–"+RG[g][RG[g].length-1]+" strokes":RG[g][0]+(RG[g][0]==1?" stroke":" strokes");
 
-// ---------- Tạo câu hỏi ----------
-function mc(p,c,pool){const o=sh([c,...sh(uniq(pool).filter(x=>x!=c)).slice(0,3)]);return["c",p,o,o.indexOf(c)]}
-const exs=k=>[["c",D[k][7],D[k][8],D[k][9]]].concat((EXR||[])[k]||[]);
+// ---------- Question builders ----------
 function gq(k){
-  const d=D[k],T=D.map(x=>x[1]),Z=D.map(x=>x[4]),M=D.map(x=>x[6]),P=D.map(x=>x[2]),Y=D.map(x=>x[5]),X=D.map(x=>x[3]),e=exs(k);
-  const key=(d[2].match(/[\u4e00-\u9fff]+/g)||[]).find(r=>d[4].includes(r));
+  const d=D[k],T=D.map(x=>x[1]),Z=D.map(x=>x[4]),M=D.map(x=>x[6]),P=D.map(x=>x[2]),Y=D.map(x=>x[5]),X=D.map(x=>x[3]);
+  const run=x=>(x[2].match(/[\u4e00-\u9fff]+/g)||[]).find(r=>x[4].includes(r));
+  const key=run(d),keys=D.map(run).filter(Boolean),P2=sh(P.filter(x=>x!=d[2]))[0];
   const a=[
-    mc("Câu <b class='zh'>"+d[4]+"</b> có nghĩa là gì?",d[6],M),
-    mc("Chọn câu tiếng Trung đúng cho: “"+d[6]+"”",d[4],Z),
-    mc("Câu <b class='zh'>"+d[4]+"</b> dùng cấu trúc nào?",d[2],P),
-    mc("Câu nào dùng cấu trúc <b class='zh'>"+d[2]+"</b>?",d[4],Z),
-    mc("Chọn pinyin đúng của: <b class='zh'>"+d[4]+"</b>",d[5],Y),
-    mc("“"+d[3]+"” là giải thích của điểm nào?",d[1],T),
-    mc("Điểm “"+d[1]+"” được giải thích thế nào?",d[3],X),
-    ["f","Gõ lại câu tiếng Trung có nghĩa: “"+d[6]+"”",d[4]],
-    ["r","Sắp xếp các chữ thành câu (bỏ qua dấu câu): “"+d[6]+"”",[...d[4].replace(PUN,"")]],
-    key?["f","Điền vào chỗ trống: <b class='zh'>"+d[4].replace(key,"___")+"</b><br><small>("+d[6]+")</small>",key]:mc("Cấu trúc <b class='zh'>"+d[2]+"</b> có cách dùng nào?",d[3],X)
+    mc(`What does ${b(d[4])} mean?`,d[6],M),
+    mc(`Choose the Chinese sentence for: “${d[6]}”`,d[4],Z),
+    mc(`Which pattern does ${b(d[4])} use?`,d[2],P),
+    mc(`Which sentence uses the pattern ${b(d[2])}?`,d[4],Z),
+    mc(`Choose the correct pinyin: ${b(d[4])}`,d[5],Y),
+    mc(`“${d[3]}” explains which grammar point?`,d[1],T),
+    mc(`Which explanation fits “${d[1]}”?`,d[3],X),
+    ["f",`Type the Chinese sentence for: “${d[6]}”`,d[4]],
+    ["r",`Put the characters in order (ignore punctuation): “${d[6]}”`,[...d[4].replace(PUN,"")]],
+    ["f",`Fill in the blank: ${b(d[4].replace(key,"___"))}<br><small>(${d[6]})</small>`,key],
+    mc(`Choose the missing word: ${b(d[4].replace(key,"___"))}`,key,keys),
+    ["c",`True or false: ${b(d[4])} uses the pattern ${b(d[2])}.`,["True","False"],0],
+    ["c",`True or false: ${b(d[4])} uses the pattern ${b(P2)}.`,["True","False"],1],
+    mc(`Which grammar point has the pattern ${b(d[2])}?`,d[1],T)
   ];
-  return [e[0],a[0],e[1],a[1],e[2],a[2],e[3],a[3],e[4],a[4],a[5],a[6],a[7],a[8],a[9]];
+  return [["c",d[7],d[8],d[9]],a[0],a[1],a[2],a[10],a[3],a[4],a[11],a[5],a[7],a[12],a[6],a[8],a[13],a[9]];
 }
 function vq(k){
   const all=U.flatMap(s=>s.w),ws=sh(U[k].w),L=[];
-  for(let i=0;i<15;i++){
-    const x=ws[i%ws.length],t=i%5;
-    if(t==0||t==3)L.push(mc("<b class='zh' style='font-size:1.4rem'>"+x[0]+"</b> nghĩa là gì?",x[2],all.map(y=>y[2])));
-    else if(t==1)L.push(mc("Từ nào có nghĩa: “"+x[2]+"”?",x[0],all.map(y=>y[0])));
-    else if(t==2)L.push(mc("Chọn pinyin đúng của <b class='zh'>"+x[0]+"</b>",x[1],all.map(y=>y[1])));
-    else L.push(["f","Gõ chữ Hán: <b>"+x[1]+"</b><br><small>("+x[2]+")</small>",x[0]]);
+  for(let i=0;i<20;i++){
+    const x=ws[i%ws.length],t=i%4;
+    if(t==1)L.push(mc(`Which word means “${x[2]}”?`,x[0],all.map(y=>y[0])));
+    else if(t==2)L.push(mc(`Choose the correct pinyin of ${b(x[0])}`,x[1],all.map(y=>y[1])));
+    else if(t==3&&POS[x[3]])L.push(mc(`What is the part of speech of ${b(x[0])}?`,POS[x[3]],Object.values(POS)));
+    else L.push(mc(`What does ${b(x[0])} mean?`,x[2],all.map(y=>y[2])));
   }
   return L;
 }
+const SENT=uniq([...R.flatMap(r=>r[2].map(p=>p[0])),...D.map(d=>d[4])].flatMap(t=>t.split(/(?<=[。！？])/)).filter(s=>s.length>=6));
+function wq(k){
+  const all=U.flatMap(s=>s.w),ws=U[k].w,C=[],A=[],B=[],E=[],F=[];
+  sh(ws).forEach(x=>{
+    const s=x[0].length>1&&SENT.find(t=>t.includes(x[0]));
+    if(s)C.push(mc(`Choose the word that best completes the sentence:<br>${b(s.replace(x[0],"____"))}`,x[0],ws.filter(y=>y[0].length==x[0].length).map(y=>y[0]).concat(ws.map(y=>y[0]))));
+    if(x[0].length>1&&x[0].length<4){const i=rnd(x[0].length),w=x[0];
+      A.push(mc(`Complete the word: ${b(w.slice(0,i)+"＿"+w.slice(i+1))}<br><small>(${x[2]})</small>`,w[i],all.filter(y=>y[0].length==w.length).map(y=>y[0][i])))}
+    if(POS[x[3]]){const o=ws.filter(y=>POS[y[3]]&&y[3]!=x[3]);if(o.length>2)B.push(mc(`Which of these words is ${/^[aeiou]/.test(POS[x[3]])?"an":"a"} ${POS[x[3]]}?`,x[0],o.map(y=>y[0])))}
+    if(x[5])E.push(mc(`The radical of the first character in ${b(x[0])} is:`,x[5],all.map(y=>y[5])));
+    if(x[4])F.push(mc(`Which is the traditional form of ${b(x[0])}?`,x[4],all.map(y=>y[4])));
+  });
+  const L=C.slice(0,3),src=[A,E,B,F,A,E];let i=0;
+  while(L.length<10&&i<60){const q=src[i%src.length].shift();if(q)L.push(q);i++}
+  return L.slice(0,10);
+}
+function rq(g){
+  const G=rgs(g),L=[],all=RL.map(r=>r),ws=sh(G);
+  for(let i=0;i<15;i++){
+    const x=ws[i%ws.length],t=i%4,ex=x.ex.find(e=>x.ch.some(c=>e.includes(c))&&!x.ch.includes(e));
+    if(t==1)L.push(mc(`Which radical means “${x.m}”?`,x.c,all.map(r=>r.c)));
+    else if(t==2)L.push(mc(`How is the radical ${b(x.c)} pronounced?`,x.py,all.map(r=>r.py)));
+    else if(t==3&&ex)L.push(mc(`Which radical appears in ${b(ex)}?`,x.c,all.map(r=>r.c)));
+    else L.push(mc(`What does the radical ${b(x.c)} mean?`,x.m,all.map(r=>r.m)));
+  }
+  return L;
+}
+function tq(){
+  const L=[];
+  for(let i=0;i<6;i++)L.push(vq(rnd(U.length))[rnd(20)]);
+  for(let i=0;i<5;i++)L.push(gq(rnd(D.length))[rnd(15)]);
+  for(let i=0;i<4;i++)L.push(rq(rnd(RG.length))[rnd(15)]);
+  for(let i=0;i<5;i++){const r=R[rnd(R.length)],p=r[2][rnd(r[2].length)];L.push(["c",p[1],p[2],p[3],p[0]])}
+  return sh(L);
+}
+const vt=w=>w.n?"Lesson "+w.n+" · "+w.en:w.en;
 function unit(id){
   if(cache[id])return cache[id];
   const t=id[0],k=+id.slice(1);let u;
-  if(t=="g"){const d=D[k];u={title:d[1],pages:[
-    `<h3>Cấu trúc</h3><div class="pat">${d[2]}</div>`,
-    `<h3>Cách dùng</h3><ul>${d[3].split(/(?<=\.)\s+/).map(s=>`<li>${s}</li>`).join("")}</ul>`,
-    `<h3>Ví dụ</h3><div class="ex"><div class="zh">${d[4]}</div><small>${d[5]}</small><small>${d[6]}</small></div>`],qs:gq(k)}}
-  else if(t=="v"){const w=U[k];u={title:vt(w),pages:[`<h3>${w.w.length} từ trong bài</h3><table>${w.w.map(x=>`<tr><td>${x[0]}</td><td>${x[1]}</td><td>${x[2]}</td></tr>`).join("")}</table>`],qs:vq(k)}}
+  if(t=="g"){const d=D[k];u={title:d[1],pages:[`<h3>Pattern</h3><div class="pat">${d[2]}</div>`,`<h3>How to use it</h3><ul>${d[3].split(/(?<=\.)\s+/).map(s=>`<li>${s}</li>`).join("")}</ul>`,`<h3>Example</h3><div class="ex"><div class="zh">${d[4]}</div><small>${d[5]}</small><small>${d[6]}</small></div>`],qs:gq(k)}}
+  else if(t=="v"){const w=U[k];u={title:vt(w),next:"w"+k,nextLabel:"Next: HSK 5 practice →",pages:[`<h3>${w.w.length} words in this lesson</h3><div class="tw"><table><tr><th>Word</th><th>Pinyin</th><th>Type</th><th>Meaning</th><th>Radical</th></tr>${w.w.map(x=>`<tr><td class="w">${x[0]}${x[4]?`<small>${x[4]}</small>`:""}</td><td class="p">${x[1]}</td><td class="x">${POS[x[3]]||x[3]}</td><td class="m">${x[2]}</td><td class="x zh">${x[5]}</td></tr>`).join("")}</table></div><p class="sub">Next you will answer 20 multiple-choice questions to check and recall these words.</p>`],qs:vq(k)}}
+  else if(t=="w"){const w=U[k];u={title:"HSK 5 practice · "+vt(w),pages:[`<h3>HSK 5-style practice</h3><p>Ten questions in the style of the exam: sentence completion, completing words, parts of speech, radicals and traditional forms for words from this lesson.</p>`],qs:wq(k)}}
+  else if(t=="x"){u={title:"Radicals · "+rgt(k),pages:[`<h3>${rgs(k).length} radicals</h3><div class="tw"><table><tr><th>Radical</th><th>Pinyin</th><th>Meaning</th><th>Examples</th></tr>${rgs(k).map(r=>`<tr><td class="w">${r.c}</td><td class="p">${r.py}</td><td class="m">${r.m}</td><td class="x zh">${r.ex.join(" ")}</td></tr>`).join("")}</table></div>`],qs:rq(k)}}
+  else if(t=="t")u={title:"Mixed test · 20 questions",pages:[`<h3>Mixed HSK 5 test</h3><p>Twenty questions drawn from vocabulary, grammar, radicals and reading passages.</p>`],qs:tq()};
   else{const r=R[k];u={title:r[0]+" · "+r[1],pages:[],qs:r[2].map(p=>["c",p[1],p[2],p[3],p[0]])}}
   return cache[id]=u;
 }
-const vt=w=>w.n?"Bài "+w.n+" · "+w.zh:"Từ bổ sung · chưa xếp bài";
 
-const NAV=[["h","🏠 Trang chủ"],["v","🍓 Từ vựng"],["g","🧩 Ngữ pháp"],["r","📖 Đọc hiểu"],["p","🌱 Tiến độ"]];
+// ---------- Pages ----------
+const NAV=[["h","🏠 Home"],["v","📖 Vocabulary"],["g","🧩 Grammar"],["x","汉 Chinese Radical"],["t","📋 Practice Test"]];
+const TOTAL=()=>D.length+U.length*2+RG.length+R.length;
 function render(){
   $("nav").innerHTML=NAV.map(t=>`<button class="${tab==t[0]?"on":""}" data-t="${t[0]}">${t[1]}</button>`).join("");
-  document.querySelectorAll("#nav button").forEach(b=>b.onclick=()=>{tab=b.dataset.t;cur=null;render()});
-  if(cur!=null)lesson();else{({h:home,v:vocab,g:gram,r:reading,p:prog})[tab]()}
-  if(tab=="h"&&cur==null){corner();quote();$("qn").onclick=quote}
-  document.querySelectorAll(".item").forEach(b=>b.onclick=()=>{cur=b.dataset.id;step=0;res=[];render()});
-  document.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{tab=b.dataset.go;cur=null;render()});
+  document.querySelectorAll("#nav button").forEach(x=>x.onclick=()=>{tab=x.dataset.t;cur=null;render()});
+  if(cur!=null)lesson();else({h:home,v:vocab,g:gram,x:radical,t:ptest,p:prog})[tab]();
+  document.querySelectorAll(".item").forEach(x=>x.onclick=()=>{cur=x.dataset.id;step=0;res=[];render()});
+  document.querySelectorAll("[data-go]").forEach(x=>x.onclick=()=>{tab=x.dataset.go;cur=null;render()});
+  document.querySelectorAll(".rc").forEach(x=>x.onclick=()=>{const r=RL[+x.dataset.i];document.querySelectorAll(".rc").forEach(y=>y.classList.remove("on"));x.classList.add("on");$("rd").innerHTML=`<b class="zh" style="font-size:1.6rem">${r.c}</b> · ${r.py} · ${r.m}<br><span class="zh">e.g. ${r.ex.join(" ")}</span>`});
   window.scrollTo(0,0);
 }
 function item(id,title,sub,n){
   const f=st.fin[id];
-  return `<button class="item" data-id="${id}"><span class="ico">${f>=Math.ceil(n*.8)?"⭐":f!=null?"🌷":"☁️"}</span><span class="t">${title}${sub?`<small>${sub}</small>`:""}</span><small>${f!=null?f+"/"+n:""}</small></button>`;
+  return `<button class="item" data-id="${id}"><span class="ico">${f>=Math.ceil(n*.8)?"⭐":f!=null?"✅":"📘"}</span><span class="t">${title}${sub?`<small>${sub}</small>`:""}</span><small>${f!=null?f+"/"+n:""}</small></button>`;
 }
+function pct(){return Math.round(Object.keys(st.fin).filter(i=>i!="t0").length/TOTAL()*100)}
 function home(){
-  const cloud=`<svg viewBox="0 0 64 64"><g fill="#fff" stroke="#d9b8c4" stroke-width="1.5"><circle cx="23" cy="37" r="10"/><circle cx="35" cy="29" r="13"/><circle cx="46" cy="38" r="9"/><rect x="21" y="37" width="26" height="10" rx="5"/></g><circle cx="30" cy="39" r="1.8" fill="#8a6b78"/><circle cx="40" cy="39" r="1.8" fill="#8a6b78"/><path d="M32 43q3 3 6 0" stroke="#8a6b78" stroke-width="1.6" fill="none"/></svg>`;
-  const F=[["v","🍓","Từ vựng","Học từ theo từng bài của giáo trình."],["g","🧩","Ngữ pháp","23 điểm chia theo cấp độ."],["r","📖","Đọc hiểu","11 chủ đề, đọc đoạn ngắn rồi trả lời."],["p","🌱","Tiến độ","Xem điểm và cấp độ của bạn."]];
-  $("view").innerHTML=`<div class="hero"><div><h2>Hành trình HSK 5<br><span>bắt đầu từ đây!</span></h2><p>Học từ vựng, nắm ngữ pháp và đọc hiểu mỗi ngày một chút.</p><button class="pri" data-go="v">Bắt đầu học</button></div>
-  <div class="stack"><div class="bub">Hôm nay học vui nhé ✨</div>${cloud}<div style="background:var(--g1);width:200px">HỌC</div><div style="background:var(--g2);width:230px">LUYỆN</div><div style="background:var(--g3);width:260px">TIẾN BỘ</div></div></div>
-  <div class="feats">${F.map(f=>`<div class="card feat"><div class="ic">${f[1]}</div><h3>${f[2]}</h3><p>${f[3]}</p><button class="sec" data-go="${f[0]}">Khám phá</button></div>`).join("")}</div>
-  <div class="card"><div class="corner"><div class="av" id="av">🥚</div><div><h2>Góc học của bạn</h2><div class="lv"><span id="lv"></span><span id="xp"></span></div><div class="bar"><i id="xpbar" style="width:0"></i></div></div></div>
-  <div class="quote"><span>💬</span><div><b id="qt"></b><small id="qa"></small></div><button id="qn" type="button" aria-label="Câu khác">↻</button></div></div>`;
+  const F=[["v","📖","Vocabulary","Learn essential words for HSK5","Start Learning →"],["g","📜","Grammar","Master key grammar structures","Start Learning →"],["x","🔍","Chinese Radical","Explore radicals and build characters","Start Learning →"],["t","🎯","Practice Test","Check your progress with real tests","Start Test →"]];
+  const sc=`<svg class="sc" viewBox="0 0 1000 300" preserveAspectRatio="xMidYMid slice"><circle cx="840" cy="70" r="34" fill="#f8d9c6"/><path d="M0 230 L120 150 L220 210 L340 130 L470 220 L560 170 L700 230 L1000 150 V300 H0Z" fill="#d3e0f4" opacity=".8"/><path d="M0 260 L150 200 L300 250 L470 190 L650 255 L820 195 L1000 250 V300 H0Z" fill="#bdd0ec" opacity=".85"/><path d="M780 215h90v6h-90zM790 190h70l-12-16h-46zM800 190h50v25h-50z" fill="#8fa9d4"/><path d="M-10 60 C80 70 130 40 230 70" stroke="#6b6f94" stroke-width="5" fill="none"/>${[[40,80],[90,60],[140,85],[190,62],[60,110],[120,115],[210,88],[20,40]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="11" fill="#b7c6f1" opacity=".9"/><circle cx="${p[0]}" cy="${p[1]}" r="3" fill="#8e9fdc"/>`).join("")}</svg>`;
+  $("view").innerHTML=`<div class="hero">${sc}<h1>HSK5</h1><p>Learn Chinese · Go Further</p><div style="height:70px"></div></div>
+  <div class="feats">${F.map(f=>`<div class="card feat"><div class="ic">${f[1]}</div><h3>${f[2]}</h3><p>${f[3]}</p><button class="pri" data-go="${f[0]}">${f[4]}</button></div>`).join("")}</div>
+  <div class="card banner"><div class="pandaw"><div class="panda">🐼📘</div><div><h2>Keep going!</h2><p>Your Chinese journey starts here!</p></div></div>
+  <div class="prog"><div class="ring" style="--p:${pct()}"><span>${pct()}%</span></div><div style="flex:1"><b>Your Learning Progress</b><div class="pbar"><i style="width:${pct()}%"></i></div>🏆 Aim high. Reach HSK5!</div></div></div>`;
 }
 function gram(){
-  const C=["#d9a0b2","#c48fa3","#a98c9d","#8d8791"];
-  $("view").innerHTML=`<h2 class="pg">Ngữ pháp theo cấp độ</h2><p class="sub">Mỗi điểm gồm bài học ngắn và 15 câu luyện tập.</p><div class="levels">${STAGES.map((s,i)=>`<div class="lvcol"><h3 style="--c:${C[i]}">${s}</h3>${D.map((d,k)=>d[0]==i?item("g"+k,d[1],"",15):"").join("")}</div>`).join("")}</div>`;
+  const C=["#7fa8e8","#5d8fe0","#3f74cf","#2d54a6"];
+  $("view").innerHTML=`<h2 class="pg">Grammar by level</h2><p class="sub">Each point has a short lesson and 15 practice questions.</p><div class="levels">${STAGES.map((s,i)=>`<div class="lvcol"><h3 style="--c:${C[i]}">${s}</h3>${D.map((d,k)=>d[0]==i?item("g"+k,d[1],"",15):"").join("")}</div>`).join("")}</div>`;
 }
 function vocab(){
-  $("view").innerHTML=`<h2 class="pg">Từ vựng theo bài</h2><p class="sub">Các bài 51–70 của giáo trình HSK 5. Mỗi bài có bảng từ và 15 câu luyện tập (mỗi lần làm là một bộ câu mới).</p><div class="grid">${U.map((w,k)=>item("v"+k,vt(w),w.n?w.vi+" · "+w.w.length+" từ":w.vi+" · "+w.w.length+" từ",15)).join("")}</div>`;
+  $("view").innerHTML=`<h2 class="pg">Vocabulary by lesson</h2><p class="sub">Lessons 51–70 of the HSK 5 coursebook. Each lesson has a detailed word table and 20 multiple-choice questions, followed by 10 HSK 5-style questions.</p><div class="grid">${U.map((w,k)=>`<div class="ucard"><b>${w.n?"Lesson "+w.n:"Extra words"} <span class="zh">${w.zh}</span></b><span>${w.n?w.en+" · ":""}${w.w.length} words</span>${item("v"+k,"Learn + 20 MCQ","",20)}${item("w"+k,"HSK 5 practice","",10)}</div>`).join("")}</div>`;
 }
-function reading(){
-  $("view").innerHTML=`<h2 class="pg">Đọc hiểu theo chủ đề</h2><p class="sub">Mỗi chủ đề gồm nhiều đoạn đọc ngắn kèm câu hỏi.</p><div class="grid">${R.map((r,k)=>item("r"+k,r[0],r[1]+" · "+r[2].length+" bài",r[2].length)).join("")}</div>`;
+function radical(){
+  $("view").innerHTML=`<h2 class="pg">Chinese Radicals</h2><p class="sub">All 214 Kangxi radicals. Tap a radical to see its meaning, then practise by stroke group.</p><div class="card"><div class="rd" id="rd">Tap any radical below.</div>${RG.map((_,g)=>`<div class="rh">${rgt(g)}</div><div class="chips">${RL.map((r,i)=>RG[g].includes(r.s)?`<button class="rc" data-i="${i}" title="${r.m}">${r.c.split(" ")[0]}</button>`:"").join("")}</div>`).join("")}</div><h3 class="rh" style="margin-top:20px">Practice</h3><div class="grid">${RG.map((_,g)=>item("x"+g,rgt(g),rgs(g).length+" radicals",15)).join("")}</div>`;
+}
+function ptest(){
+  $("view").innerHTML=`<h2 class="pg">Practice Test</h2><p class="sub">A mixed test and reading comprehension by topic.</p><div class="grid">${item("t0","Mixed test","20 questions: vocabulary, grammar, radicals, reading",20)}</div><h3 class="rh" style="margin-top:20px">Reading by topic</h3><div class="grid">${R.map((r,k)=>item("r"+k,r[0],r[1]+" · "+r[2].length+" passages",r[2].length)).join("")}</div>`;
 }
 function prog(){
   const xp=Object.keys(st.sc).length,n=Object.keys(st.fin).length;
-  const nm=id=>id[0]=="g"?D[+id.slice(1)][1]:id[0]=="v"?vt(U[+id.slice(1)]):R[+id.slice(1)][0];
-  $("view").innerHTML=`<h2 class="pg">Tiến độ của bạn</h2><div class="stats"><div class="card"><b>${1+Math.floor(xp/20)}</b>Cấp độ</div><div class="card"><b>${xp}</b>Điểm</div><div class="card"><b>${n}</b>Bài đã làm</div></div><div class="card">${n?Object.keys(st.fin).map(id=>`<div>${{g:"🧩",v:"🍓",r:"📖"}[id[0]]} ${nm(id)}: <b>${st.fin[id]}</b></div>`).join(""):"Bạn chưa làm bài nào. Hãy bắt đầu ở thẻ Từ vựng nhé!"}</div><p style="text-align:center"><button class="sec" id="rs">Xóa tiến độ</button></p>`;
-  $("rs").onclick=()=>{if(confirm("Xóa toàn bộ tiến độ đã lưu?")){st={sc:{},fin:{}};save();render()}};
+  const nm=id=>({g:i=>D[i][1],v:i=>vt(U[i])+" (MCQ)",w:i=>vt(U[i])+" (HSK 5)",x:i=>"Radicals · "+rgt(i),r:i=>R[i][0],t:()=>"Mixed test"})[id[0]](+id.slice(1));
+  $("view").innerHTML=`<h2 class="pg">My progress</h2><div class="stats"><div class="card"><b>${pct()}%</b>Course completed</div><div class="card"><b>${xp}</b>Points</div><div class="card"><b>${n}</b>Sets finished</div></div><div class="card">${n?Object.keys(st.fin).map(id=>`<div>${st.fin[id]>=0?"✅":""} ${nm(id)}: <b>${st.fin[id]}</b> correct</div>`).join(""):"You haven't finished any set yet. Start with Vocabulary!"}</div><p style="text-align:center"><button class="sec" id="rs">Reset progress</button></p>`;
+  $("rs").onclick=()=>{if(confirm("Delete all saved progress?")){st={sc:{},fin:{}};save();render()}};
 }
 
-// ---------- Bài học và luyện tập ----------
+// ---------- Lesson player ----------
 function lesson(){
   const u=unit(cur),P=u.pages.length,N=u.qs.length,n=P+N+1;
-  let h=`<button class="ghost" id="back">← Danh sách</button><div class="card"><div class="meta"><b>${u.title}</b><span>${step+1}/${n}</span></div><div class="bar"><i style="width:${(step+1)/n*100}%"></i></div>`;
+  let h=`<div class="wrap"><button class="ghost" id="back">← Back</button><div class="card"><div class="meta"><b>${u.title}</b><span>${step+1}/${n}</span></div><div class="bar"><i style="width:${(step+1)/n*100}%"></i></div>`;
   if(step<P)h+=u.pages[step];
   else if(step<P+N){
     const i=step-P,q=u.qs[i],t=q[0];
-    h+=`${q[4]?`<div class="pass">${q[4]}</div>`:""}<p class="q">Câu ${i+1}/${N}. ${q[1]}</p><div id="area">`;
+    h+=`${q[4]?`<div class="pass">${q[4]}</div>`:""}<p class="q">Question ${i+1}/${N}. ${q[1]}</p><div id="area">`;
     if(t=="c")h+=`<div id="o"></div>`;
-    if(t=="f")h+=`<div class="fill"><input id="in" autocomplete="off" aria-label="Đáp án"><button class="pri" id="chk">Kiểm tra</button></div>`;
-    if(t=="r")h+=`<div class="ans zh" id="aw"></div><div class="chips zh" id="pool"></div><p><button class="pri" id="chk">Kiểm tra</button> <button class="sec" id="clr">Làm lại</button></p>`;
+    if(t=="f")h+=`<div class="fill"><input id="in" autocomplete="off" aria-label="Your answer"><button class="pri" id="chk">Check</button></div>`;
+    if(t=="r")h+=`<div class="ans zh" id="aw"></div><div class="cp zh" id="pool"></div><p><button class="pri" id="chk">Check</button> <button class="sec" id="clr">Reset</button></p>`;
     h+=`</div><div class="fb" id="fb" aria-live="polite"></div>`;
   }else{
     const s=res.filter(Boolean).length;
     if(!(st.fin[cur]>=s)){st.fin[cur]=s;save()}
-    h+=`<div class="big">${s>=13?"🎉":s>=9?"🌷":"🌱"}</div><div class="score">${s} / ${N}</div><p style="text-align:center">${s>=13?"Xuất sắc! Bạn nắm rất chắc phần này.":s>=9?"Tốt lắm! Ôn lại vài câu sai là vững rồi.":"Cố lên! Xem lại bài học và làm lại nhé."}</p>${u.after||""}<div class="nav"><button class="sec" id="rt">Làm lại</button><button class="pri" id="bk">Về danh sách</button></div>`;
+    h+=`<div class="big">${s>=N*.85?"🎉":s>=N*.6?"👍":"🌱"}</div><div class="score">${s} / ${N}</div><p style="text-align:center">${s>=N*.85?"Excellent! You know this part very well.":s>=N*.6?"Good work! Review the questions you missed.":"Keep going! Review the lesson and try again."}</p><div class="nav"><button class="sec" id="rt">Try again</button>${u.next?`<button class="sec" id="nxu">${u.nextLabel}</button>`:""}<button class="pri" id="bk">Done</button></div>`;
   }
   h+=`</div>`;
-  if(step<P+N){
-    const lbl=step==P-1?"Bắt đầu luyện tập →":step==P+N-1?"Xem kết quả →":"Tiếp →";
-    h+=`<div class="nav"><button class="sec" id="pv" ${step&&step<=P?"":"hidden"}>← Trước</button><button class="pri" id="nx" ${step>=P?"disabled":""}>${lbl}</button></div>`;
-  }
-  $("view").innerHTML=h;
+  if(step<P+N)h+=`<div class="nav"><button class="sec" id="pv" ${step&&step<=P?"":"hidden"}>← Previous</button><button class="pri" id="nx" ${step>=P?"disabled":""}>${step==P-1?"Start practice →":step==P+N-1?"See results →":"Next →"}</button></div>`;
+  $("view").innerHTML=h+`</div>`;
   $("back").onclick=()=>{cur=null;render()};
   if($("pv"))$("pv").onclick=()=>{step--;render()};
   if($("nx"))$("nx").onclick=()=>{step++;render()};
   if($("bk"))$("bk").onclick=()=>{cur=null;render()};
+  if($("nxu"))$("nxu").onclick=()=>{cur=u.next;step=0;res=[];render()};
   if($("rt"))$("rt").onclick=()=>{cache[cur]=null;res=[];step=unit(cur).pages.length;render()};
   if(step>=P&&step<P+N)drill(step-P,u.qs[step-P]);
 }
-const GOOD=["Chính xác! 🌸","Giỏi quá! 🎉","Đúng rồi! ✨","Tuyệt vời! 💖"];
+const GOOD=["Correct! 🌸","Great job! 🎉","Well done! ✨","Excellent! 💙"];
 function drill(i,q){
   const fb=$("fb");let show;
   const fin=ok=>{
-    if(res[i]==null){res[i]=ok?1:0;if(ok){st.sc[cur+":"+i]=1;save();corner()}}
-    fb.textContent=ok?GOOD[i%4]:"Chưa đúng. Đáp án: "+show;fb.style.color=ok?"var(--ok)":"var(--bad)";
+    if(res[i]==null){res[i]=ok?1:0;if(ok){st.sc[cur+":"+i]=1;save()}}
+    fb.textContent=ok?GOOD[i%4]:"Not quite. Answer: "+show;fb.style.color=ok?"var(--ok)":"var(--bad)";
     $("area").classList.add("lock");if($("in"))$("in").disabled=true;$("nx").disabled=false;
   };
   if(q[0]=="c"){show=q[2][q[3]];
-    q[2].forEach(o=>{const b=document.createElement("button");b.className="o";b.textContent=o;
-      b.onclick=()=>{const ok=o==show;[...$("o").children].forEach(x=>{if(x.textContent==show)x.classList.add("ok");else if(x==b)x.classList.add("bad")});fin(ok)};$("o").append(b)});
+    q[2].forEach(o=>{const x=document.createElement("button");x.className="o";x.textContent=o;
+      x.onclick=()=>{[...$("o").children].forEach(y=>{if(y.textContent==show)y.classList.add("ok");else if(y==x)y.classList.add("bad")});fin(o==show)};$("o").append(x)});
   }else if(q[0]=="f"){show=q[2].split("|")[0];
     $("chk").onclick=()=>fin(q[2].split("|").map(norm).includes(norm($("in").value)));
     $("in").onkeydown=e=>{if(e.key=="Enter")$("chk").click()};$("in").focus();
   }else{show=q[2].join("");
     let pool=sh(q[2].map(w=>[w])),as=[];
-    const chip=(p,from,to)=>{const b=document.createElement("button");b.textContent=p[0];b.onclick=()=>{from.splice(from.indexOf(p),1);to.push(p);dr()};return b};
+    const chip=(p,from,to)=>{const x=document.createElement("button");x.textContent=p[0];x.onclick=()=>{from.splice(from.indexOf(p),1);to.push(p);dr()};return x};
     const dr=()=>{$("pool").innerHTML="";$("aw").innerHTML="";pool.forEach(p=>$("pool").append(chip(p,pool,as)));as.forEach(p=>$("aw").append(chip(p,as,pool)))};
     dr();
     $("chk").onclick=()=>fin(as.map(p=>p[0]).join("")==show);
     $("clr").onclick=()=>{pool=sh(q[2].map(w=>[w]));as=[];dr()};
   }
 }
+$("me").onclick=()=>{tab="p";cur=null;render()};
 render();
 </script>
 </body>

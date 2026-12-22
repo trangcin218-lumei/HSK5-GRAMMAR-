@@ -1,3 +1,3 @@
-# HSK5 Corner
+# HSK5 · Learn Chinese
 
-Website tự học HSK 5: từ vựng theo bài, ngữ pháp theo cấp độ và đọc hiểu theo chủ đề.
+Study site for HSK 5: vocabulary by lesson, grammar by level, Chinese radicals and practice tests.
