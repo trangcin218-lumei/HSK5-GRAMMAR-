@@ -69,11 +69,6 @@ td.w{font:700 1.25rem "Noto Sans SC",sans-serif;white-space:nowrap}td.w small{di
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}.stats .card{text-align:center}.stats b{display:block;font-size:1.8rem;color:var(--btn)}
 footer{margin-top:26px;font-size:.85rem;color:var(--mute);text-align:center}
 @media(max-width:700px){.banner{grid-template-columns:1fr}.prog{border-left:0;padding-left:0}.levels{grid-template-columns:repeat(4,82%)}}
-.hero{position:relative;min-height:390px;border-radius:26px;overflow:hidden;background:linear-gradient(#eaf2fd,#f7faff);border:1px solid var(--line)}
-.hero .bg{position:absolute;inset:0;width:100%;height:100%}
-.ht{position:relative;text-align:center;padding:30px 16px 0}
-.hero h1{margin:0;font:400 clamp(5rem,15vw,9rem)/1 "Kaushan Script",cursive;color:#2a4f9f;text-shadow:3px 4px 0 #cbdaf5;transform:rotate(-3deg)}
-.hero p{margin:-6px 0 0;font:400 clamp(1.4rem,4vw,2.2rem) "Kaushan Script",cursive;color:#2f5fb0;transform:rotate(-2deg)}
 .feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:-34px 4px 20px;position:relative}
 .feat{text-align:center;padding:16px 16px 20px;background:linear-gradient(#ffffffee,#f1f6feee)}
 .feat .ill{width:150px;height:104px}
@@ -82,6 +77,19 @@ footer{margin-top:26px;font-size:.85rem;color:var(--mute);text-align:center}
 .bam{position:absolute;bottom:0;height:100%;width:90px;opacity:.9;pointer-events:none}
 .pandaw{position:relative;display:flex;align-items:center;gap:16px;padding-left:70px}.panda{width:132px;height:132px;flex:none}
 .banner h2{margin:0;font:400 2.7rem/1.1 "Kaushan Script",cursive;color:var(--blue);transform:rotate(-3deg)}.banner p{margin:2px 0 0;font:400 1.4rem "Kaushan Script",cursive;color:var(--btn)}
+.hero{position:relative;min-height:clamp(380px,31vw,560px);overflow:hidden;background:linear-gradient(#e7f0fc,#f8fbff);border:1px solid var(--line);border-radius:26px}
+.hero .bl{position:absolute;left:0;top:0;width:clamp(250px,27vw,520px);height:auto}
+.hero .br{position:absolute;right:0;bottom:0;width:clamp(400px,52vw,1000px);height:auto}
+.ht{position:relative;text-align:center;padding:clamp(24px,3vw,48px) 16px 0}
+.hero h1{margin:0;font:400 clamp(5rem,12vw,10.5rem)/1 "Kaushan Script",cursive;color:#2a4f9f;text-shadow:3px 4px 0 #cbdaf5;transform:rotate(-3deg)}
+.hero .sw{display:block;margin:-1vw auto .6vw;width:min(54vw,720px)}
+.hero p{position:relative;margin:0;font:400 clamp(1.5rem,3.4vw,2.8rem) "Kaushan Script",cursive;color:#2f5fb0;transform:rotate(-2deg)}
+.fullhome main{max-width:none;padding:0 0 40px}
+.fullhome .hero{border:0;border-radius:0;min-height:clamp(400px,28vw,520px)}
+.fullhome .feats{max-width:1640px;margin:-70px auto 22px;padding:0 28px}
+.fullhome .banner{margin:0 14px;max-width:none}
+.fullhome footer{padding:0 16px}
+@media(max-width:700px){.hero .br{width:100%;opacity:.55}.hero .sw{margin:0 auto -6vw;width:80vw}}
 </style>
 </head>
 <body>
@@ -203,6 +211,7 @@ const TOTAL=()=>D.length+U.length*2+RG.length+R.length;
 function render(){
   $("nav").innerHTML=NAV.map(t=>`<button class="${tab==t[0]?"on":""}" data-t="${t[0]}">${t[1]}</button>`).join("");
   document.querySelectorAll("#nav button").forEach(x=>x.onclick=()=>{tab=x.dataset.t;cur=null;render()});
+  document.body.className=(tab=="h"&&cur==null)?"fullhome":"";
   if(cur!=null)lesson();else({h:home,v:vocab,g:gram,x:radical,t:ptest,p:prog})[tab]();
   document.querySelectorAll(".item").forEach(x=>x.onclick=()=>{cur=x.dataset.id;step=0;res=[];render()});
   document.querySelectorAll("[data-go]").forEach(x=>x.onclick=()=>{tab=x.dataset.go;cur=null;render()});
@@ -224,18 +233,16 @@ function home(){
   <linearGradient id="wt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6e6f8"/><stop offset="1" stop-color="#f1f6fd"/></linearGradient>
   <linearGradient id="sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7da2e8" stop-opacity="0"/><stop offset=".3" stop-color="#2d54a6"/><stop offset="1" stop-color="#7da2e8" stop-opacity=".2"/></linearGradient>
   <linearGradient id="fg" x1="480" x2="760" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="fd" maskUnits="userSpaceOnUse" x="0" y="0" width="1150" height="420"><rect width="1150" height="420" fill="url(#fg)"/></mask></defs></svg>`;
-  const scene=`<svg class="bg" viewBox="0 0 1150 420" preserveAspectRatio="xMidYMid slice"><g transform="translate(0 70)"><circle cx="885" cy="100" r="40" fill="url(#sun)"/>
+  const scene=`<svg class="br" viewBox="480 120 670 300" preserveAspectRatio="xMaxYMax meet"><g transform="translate(0 70)"><circle cx="885" cy="100" r="40" fill="url(#sun)"/>
   <g mask="url(#fd)"><path d="M520 260L640 175 720 225 820 140 930 205 1010 150 1150 235V410H520Z" fill="url(#m1)"/><path d="M700 285L840 195 960 250 1060 205 1150 255V410H700Z" fill="url(#m2)" opacity=".8"/>
   <rect x="0" y="275" width="1150" height="130" fill="url(#wt)"/></g><ellipse cx="985" cy="272" rx="110" ry="14" fill="#7fa6cf"/>
   <path d="M900 272l12-48 12 48zM922 272l10-38 10 38zM1060 272l11-44 11 44z" fill="#3f7189"/>
   <rect x="955" y="236" width="62" height="36" fill="#eef3fa" stroke="#6e88b8"/><path d="M965 236v36M985 236v36M1005 236v36" stroke="#6e88b8"/>
   <path d="M938 236L986 208 1034 236Q986 228 938 236Z" fill="#587db4"/><path d="M952 210L986 186 1020 210Q986 203 952 210Z" fill="#587db4"/><path d="M986 186v-12" stroke="#587db4" stroke-width="3"/>
   <path d="M770 298q25 10 50 0l-6 9h-38z" fill="#7b8fb5"/><path d="M600 300h60M700 315h80M880 305h70" stroke="#c4d6ee" stroke-width="2"/>
-  <path d="M690 80q8-9 16 0q8-9 16 0M740 60q6-7 12 0q6-7 12 0M780 95q6-7 12 0q6-7 12 0" stroke="#5b6f9b" stroke-width="2" fill="none"/></g>
-  <path d="M-10 22C60 30 120 80 250 125M60 38C90 10 120 0 165 6M125 88C150 130 160 160 152 195M175 105C225 85 265 62 305 72" stroke="#5d6082" stroke-width="7" stroke-linecap="round" fill="none"/>
+  <path d="M690 80q8-9 16 0q8-9 16 0M740 60q6-7 12 0q6-7 12 0M780 95q6-7 12 0q6-7 12 0" stroke="#5b6f9b" stroke-width="2" fill="none"/></g></svg><svg class="bl" viewBox="0 0 380 260" preserveAspectRatio="xMinYMin meet">  <path d="M-10 22C60 30 120 80 250 125M60 38C90 10 120 0 165 6M125 88C150 130 160 160 152 195M175 105C225 85 265 62 305 72" stroke="#5d6082" stroke-width="7" stroke-linecap="round" fill="none"/>
   ${[[40,52,1.1,0],[95,30,1.3,20],[150,10,1,40],[75,96,1,10],[132,72,1.5,30],[192,106,1.2,50],[238,86,1,70],[290,72,1.1,15],[152,178,1.1,60],[162,142,.9,0],[20,112,1.2,25],[62,152,1,45]].map(f=>fl(...f)).join("")}
-  <g fill="#c7d4f8"><ellipse cx="320" cy="160" rx="5" ry="8" transform="rotate(30 320 160)"/><ellipse cx="365" cy="240" rx="4" ry="7"/><ellipse cx="70" cy="240" rx="5" ry="8"/></g>
-  <path d="M330 262C480 244 700 238 830 244" stroke="url(#sw)" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M520 276C620 268 700 268 760 272" stroke="#9db3e8" stroke-width="4" stroke-linecap="round" fill="none"/></svg>`;
+  <g fill="#c7d4f8"><ellipse cx="320" cy="160" rx="5" ry="8" transform="rotate(30 320 160)"/><ellipse cx="365" cy="240" rx="4" ry="7"/><ellipse cx="70" cy="240" rx="5" ry="8"/></g></svg>`;
   const T=(x,y,t,sz,extra="")=>`<text x="${x}" y="${y}" font-size="${sz}" fill="#2d54a6" text-anchor="middle" font-family="Noto Sans SC,sans-serif" font-weight="700" ${extra}>${t}</text>`;
   const ill=[
    `<ellipse cx="60" cy="80" rx="52" ry="12" fill="#dfe9f9"/><path d="M8 24Q34 14 60 24V76Q34 66 8 76Z" fill="#fff" stroke="#3d62b0" stroke-width="3" stroke-linejoin="round"/><path d="M112 24Q86 14 60 24V76Q86 66 112 76Z" fill="#fff" stroke="#3d62b0" stroke-width="3" stroke-linejoin="round"/>${T(34,52,"词汇",16)}<path d="M70 38h30M70 48h30M70 58h22" stroke="#9db6e6" stroke-width="2.5"/><path d="M96 66L116 30l8 5-19 36z" fill="#f2a33a" stroke="#c9801c" stroke-width="1.5"/><path d="M118 10v9M123 15h-9M108 14l3 6" stroke="#f2b84a" stroke-width="2.5" stroke-linecap="round"/>`,
@@ -246,7 +253,7 @@ function home(){
   const bam=(x)=>`<svg class="bam" style="${x}" viewBox="0 0 90 130" preserveAspectRatio="xMidYMax meet"><g stroke="#8fc2a3" stroke-width="6" stroke-linecap="round"><path d="M20 130V10M48 130V30M74 130V50"/></g><g stroke="#5f9d7c" stroke-width="2"><path d="M14 40h12M14 80h12M42 60h12M42 100h12M68 80h12"/></g><g fill="#a9d4b7"><ellipse cx="34" cy="26" rx="14" ry="4" transform="rotate(-30 34 26)"/><ellipse cx="8" cy="46" rx="14" ry="4" transform="rotate(25 8 46)"/><ellipse cx="62" cy="48" rx="14" ry="4" transform="rotate(-25 62 48)"/><ellipse cx="84" cy="70" rx="12" ry="4" transform="rotate(20 84 70)"/></g></svg>`;
   const panda=`<svg class="panda" viewBox="0 0 130 130"><ellipse cx="38" cy="120" rx="15" ry="9" fill="#2b3040"/><ellipse cx="92" cy="120" rx="15" ry="9" fill="#2b3040"/><ellipse cx="65" cy="96" rx="38" ry="30" fill="#fff" stroke="#2b3040" stroke-width="1.5"/><path d="M28 84L65 90 102 84V120L65 127 28 120Z" fill="#2f6fd6" stroke="#1f4a9c" stroke-width="2"/><path d="M65 90v37" stroke="#1f4a9c" stroke-width="2"/><text x="47" y="109" font-size="10" fill="#fff" font-weight="800" text-anchor="middle" font-family="Nunito,sans-serif">HSK5</text><ellipse cx="32" cy="98" rx="10" ry="16" fill="#2b3040" transform="rotate(-20 32 98)"/><ellipse cx="98" cy="98" rx="10" ry="16" fill="#2b3040" transform="rotate(20 98 98)"/><circle cx="38" cy="24" r="11" fill="#2b3040"/><circle cx="92" cy="24" r="11" fill="#2b3040"/><circle cx="65" cy="50" r="31" fill="#fff" stroke="#2b3040" stroke-width="1.5"/><ellipse cx="51" cy="48" rx="8" ry="10" fill="#2b3040" transform="rotate(25 51 48)"/><ellipse cx="79" cy="48" rx="8" ry="10" fill="#2b3040" transform="rotate(-25 79 48)"/><path d="M46 48q5-5 10 0M74 48q5-5 10 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="65" cy="58" rx="5" ry="3.5" fill="#2b3040"/><path d="M59 64q6 6 12 0" stroke="#2b3040" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="43" cy="62" r="5" fill="#f6b3c2" opacity=".8"/><circle cx="87" cy="62" r="5" fill="#f6b3c2" opacity=".8"/></svg>`;
   const nav=`<svg width="0" height="0"></svg>`;
-  $("view").innerHTML=`${defs}<div class="hero">${scene}<div class="ht"><h1>HSK5</h1><p>Learn Chinese · Go Further</p></div></div>
+  $("view").innerHTML=`${defs}<div class="hero">${scene}<div class="ht"><h1>HSK5</h1><svg class="sw" viewBox="0 0 520 44"><path d="M10 30C150 12 380 6 510 14" stroke="url(#sw)" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M190 40C290 30 370 30 440 34" stroke="#9db3e8" stroke-width="4" stroke-linecap="round" fill="none"/></svg><p>Learn Chinese · Go Further</p></div></div>
   <div class="feats">${F.map((f,i)=>`<div class="card feat"><svg class="ill" viewBox="0 0 125 90">${ill[i]}</svg><h3>${f[1]}</h3><p>${f[2]}</p><button class="pri" data-go="${f[0]}">${f[3]}</button></div>`).join("")}</div>
   <div class="card banner">${bam("left:0")}${bam("right:0;transform:scaleX(-1)")}<div class="pandaw">${panda}<div><h2>Keep going!</h2><p>Your Chinese journey starts here!</p></div></div>
   <div class="prog"><div class="ring" style="--p:${pct()}"><span>${pct()}%</span></div><div style="flex:1"><b>Your Learning Progress</b><div class="pbar"><i style="width:${pct()}%"></i></div>🏆 Aim high. Reach HSK5!</div></div></div>`;
