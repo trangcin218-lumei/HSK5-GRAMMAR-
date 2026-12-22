@@ -6,7 +6,7 @@
 <title>HSK5 · Learn Chinese</title>
 <link rel="icon" type="image/svg+xml" href="favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Kaushan+Script&family=Nunito:wght@500;700;800&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Kaushan+Script&family=Nunito:wght@500;700;800&family=Noto+Sans+SC:wght@500;700&display=swap" rel="stylesheet">
 <style>
 :root{--blue:#2d54a6;--btn:#2f6fd6;--btn2:#1f55b5;--ink:#22324f;--mute:#6a7a96;--line:#d3e0f4;--soft:#eaf1fc;--ok:#2f9e7f;--bad:#d0566b}
 *{box-sizing:border-box}
@@ -90,6 +90,41 @@ footer{margin-top:26px;font-size:.85rem;color:var(--mute);text-align:center}
 .fullhome .banner{margin:0 14px;max-width:none}
 .fullhome footer{padding:0 16px}
 @media(max-width:700px){.hero .br{width:100%;opacity:.55}.hero .sw{margin:0 auto -6vw;width:80vw}}
+
+/* ---- cute & friendly layer ---- */
+:root{--r:26px}
+h2.pg,.card h3,.feat h3,.item .t,.ucard>b,.q,.rh,.stats,#nav button,.pri,.sec,.brand b{font-family:Fredoka,Nunito,"Noto Sans SC",sans-serif}
+.card,.lvcol,.ucard{border-radius:var(--r);border:2px solid #e3ecfa;box-shadow:0 10px 26px #7ea3e01f}
+.pri{padding:13px 26px;font-weight:600;letter-spacing:.2px;transition:transform .12s,box-shadow .12s}
+.pri:hover:not(:disabled){transform:translateY(-2px) scale(1.03)}.pri:active:not(:disabled){transform:scale(.95)}
+.sec{border-width:2px;font-weight:600;transition:transform .12s}.sec:hover{transform:translateY(-2px);background:var(--soft)}
+#nav button{transition:transform .12s}#nav button:hover{transform:translateY(-2px) rotate(-1.5deg)}
+.item{border-radius:18px;border:2px solid #e3ecfa}.item:hover{transform:translateY(-3px) rotate(-.6deg)}
+.o{border-radius:18px;border-width:2px;transition:transform .1s}.o:hover{transform:translateX(4px)}
+.feat{position:relative;transition:transform .2s}.feat:hover{transform:translateY(-8px) rotate(-1deg)}
+.feat::before{content:"✨";position:absolute;top:12px;right:16px;font-size:1.3rem;animation:twinkle 2.4s ease-in-out infinite}
+.feat:nth-child(2)::before{content:"🌸"}.feat:nth-child(3)::before{content:"💙"}.feat:nth-child(4)::before{content:"⭐"}
+.feat .ill{animation:bob 3.6s ease-in-out infinite}.feat:nth-child(2) .ill{animation-delay:.5s}.feat:nth-child(3) .ill{animation-delay:1s}.feat:nth-child(4) .ill{animation-delay:1.5s}
+.hero h1{transition:transform .3s}.hero h1:hover{transform:rotate(2deg) scale(1.04)}
+.petals{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.petals i{position:absolute;top:-24px;width:12px;height:16px;background:#c7d4f8;border-radius:70% 0 70% 0;opacity:.85;animation:fall linear infinite}
+.pandaw{position:relative}.hello{position:absolute;left:150px;top:-8px;background:#fff;border:2px solid var(--line);border-radius:16px 16px 16px 4px;padding:3px 12px;font:600 .85rem Fredoka,sans-serif;color:var(--blue);animation:bob 3s ease-in-out infinite;white-space:nowrap}
+.panda{animation:bob 4s ease-in-out infinite}
+.buddy{display:flex;align-items:center;gap:10px;margin:6px 0 4px}.bp{width:62px;height:62px;flex:none}
+.say{background:var(--soft);border:2px solid var(--line);border-radius:18px 18px 18px 4px;padding:7px 14px;font:600 .95rem Fredoka,sans-serif;color:var(--blue)}
+.buddy.hop .bp{animation:hop .6s}
+.stk{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:12px}
+.sticker{text-align:center;padding:14px 8px;border-radius:22px;background:#fff;border:2px dashed #c9d8f2;filter:grayscale(1);opacity:.5}
+.sticker.on{filter:none;opacity:1;border-style:solid;background:linear-gradient(#fff,#eef4ff);animation:bob 3.4s ease-in-out infinite}
+.sticker span{display:block;font-size:2.2rem}.sticker b{display:block;font-family:Fredoka,sans-serif;color:var(--blue)}.sticker small{color:var(--mute)}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}
+.cf{position:absolute;top:-30px;font-size:1.6rem;font-style:normal;animation:fall 3.2s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(320deg)}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+@keyframes twinkle{50%{transform:scale(1.3) rotate(15deg);opacity:.6}}
+@keyframes hop{30%{transform:translateY(-14px) rotate(-6deg)}60%{transform:translateY(0) rotate(5deg)}}
+@media(max-width:700px){.hello{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
@@ -115,6 +150,10 @@ const PUN=/[。，？！、,.?!\s“”]/g,norm=s=>s.replace(PUN,"");
 const b=s=>`<b class="zh">${s}</b>`;
 function mc(p,c,pool){const o=sh([c,...sh(uniq(pool).filter(x=>x&&x!=c)).slice(0,3)]);return["c",p,o,o.indexOf(c)]}
 
+const PANDA=c=>`<svg class="${c}" viewBox="0 0 130 130"><ellipse cx="38" cy="120" rx="15" ry="9" fill="#2b3040"/><ellipse cx="92" cy="120" rx="15" ry="9" fill="#2b3040"/><ellipse cx="65" cy="96" rx="38" ry="30" fill="#fff" stroke="#2b3040" stroke-width="1.5"/><path d="M28 84L65 90 102 84V120L65 127 28 120Z" fill="#2f6fd6" stroke="#1f4a9c" stroke-width="2"/><path d="M65 90v37" stroke="#1f4a9c" stroke-width="2"/><text x="47" y="109" font-size="10" fill="#fff" font-weight="800" text-anchor="middle" font-family="Nunito,sans-serif">HSK5</text><ellipse cx="32" cy="98" rx="10" ry="16" fill="#2b3040" transform="rotate(-20 32 98)"/><ellipse cx="98" cy="98" rx="10" ry="16" fill="#2b3040" transform="rotate(20 98 98)"/><circle cx="38" cy="24" r="11" fill="#2b3040"/><circle cx="92" cy="24" r="11" fill="#2b3040"/><circle cx="65" cy="50" r="31" fill="#fff" stroke="#2b3040" stroke-width="1.5"/><ellipse cx="51" cy="48" rx="8" ry="10" fill="#2b3040" transform="rotate(25 51 48)"/><ellipse cx="79" cy="48" rx="8" ry="10" fill="#2b3040" transform="rotate(-25 79 48)"/><path d="M46 48q5-5 10 0M74 48q5-5 10 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="65" cy="58" rx="5" ry="3.5" fill="#2b3040"/><path d="M59 64q6 6 12 0" stroke="#2b3040" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="43" cy="62" r="5" fill="#f6b3c2" opacity=".8"/><circle cx="87" cy="62" r="5" fill="#f6b3c2" opacity=".8"/></svg>`;
+const CHEER=["Yay! You got it! 🌸","Super! 🐼✨","Wow, so smart! 💙","Panda is proud! 🎋","Amazing! ⭐"],OOPS=["Oopsie! Next time for sure 🌱","Almost there! Keep going 💪","No worries, mistakes help us learn 🐼"];
+const HI=["Let's learn together! 🐼","Take your time, no rush 🌸","Ooh, this one is useful! ✨"],GO=["You can do it! 💪","Think carefully… 🤔","Take a deep breath 🌸"];
+const conf=()=>Array.from({length:16},(_,i)=>`<i class="cf" style="left:${rnd(100)}%;animation-delay:${(i*.12).toFixed(2)}s">${["🌸","✨","💙","⭐"][i%4]}</i>`).join("");
 // ---------- Radical data ----------
 const RL=[];
 Object.keys(RAD).forEach(s=>RAD[s].split("\n").forEach(l=>{const [c,py,m,ex]=l.split("|"),mm=c.match(/^(.)\((.+)\)$/);
@@ -220,7 +259,7 @@ function render(){
 }
 function item(id,title,sub,n){
   const f=st.fin[id];
-  return `<button class="item" data-id="${id}"><span class="ico">${f>=Math.ceil(n*.8)?"⭐":f!=null?"✅":"📘"}</span><span class="t">${title}${sub?`<small>${sub}</small>`:""}</span><small>${f!=null?f+"/"+n:""}</small></button>`;
+  return `<button class="item" data-id="${id}"><span class="ico">${f>=Math.ceil(n*.8)?"⭐":f!=null?"🌸":"🌱"}</span><span class="t">${title}${sub?`<small>${sub}</small>`:""}</span><small>${f!=null?f+"/"+n:""}</small></button>`;
 }
 function pct(){return Math.round(Object.keys(st.fin).filter(i=>i!="t0").length/TOTAL()*100)}
 function home(){
@@ -251,11 +290,11 @@ function home(){
    `<ellipse cx="60" cy="80" rx="52" ry="12" fill="#dfe9f9"/><rect x="20" y="14" width="58" height="68" rx="6" fill="#fff" stroke="#3d62b0" stroke-width="3"/><rect x="36" y="8" width="26" height="11" rx="3" fill="#3d62b0"/>${[34,48,62].map(y=>`<path d="M28 ${y}l4 4 7-8" stroke="#2f6fd6" stroke-width="2.5" fill="none"/><path d="M46 ${y}h24" stroke="#b9c9e8" stroke-width="3"/>`).join("")}<circle cx="90" cy="60" r="17" fill="#e95a6a"/><circle cx="90" cy="60" r="12" fill="#fff"/><circle cx="90" cy="60" r="7" fill="#e95a6a"/><circle cx="90" cy="60" r="3" fill="#fff"/><path d="M90 60L112 38" stroke="#6b5a4a" stroke-width="3"/><path d="M104 30l12 2-3 12z" fill="#3d62b0"/>`];
   const F=[["v","Vocabulary","Learn essential words for HSK5","Start Learning →"],["g","Grammar","Master key grammar structures","Start Learning →"],["x","Chinese Radical","Explore radicals and build characters","Start Learning →"],["t","Practice Test","Check your progress with real tests","Start Test →"]];
   const bam=(x)=>`<svg class="bam" style="${x}" viewBox="0 0 90 130" preserveAspectRatio="xMidYMax meet"><g stroke="#8fc2a3" stroke-width="6" stroke-linecap="round"><path d="M20 130V10M48 130V30M74 130V50"/></g><g stroke="#5f9d7c" stroke-width="2"><path d="M14 40h12M14 80h12M42 60h12M42 100h12M68 80h12"/></g><g fill="#a9d4b7"><ellipse cx="34" cy="26" rx="14" ry="4" transform="rotate(-30 34 26)"/><ellipse cx="8" cy="46" rx="14" ry="4" transform="rotate(25 8 46)"/><ellipse cx="62" cy="48" rx="14" ry="4" transform="rotate(-25 62 48)"/><ellipse cx="84" cy="70" rx="12" ry="4" transform="rotate(20 84 70)"/></g></svg>`;
-  const panda=`<svg class="panda" viewBox="0 0 130 130"><ellipse cx="38" cy="120" rx="15" ry="9" fill="#2b3040"/><ellipse cx="92" cy="120" rx="15" ry="9" fill="#2b3040"/><ellipse cx="65" cy="96" rx="38" ry="30" fill="#fff" stroke="#2b3040" stroke-width="1.5"/><path d="M28 84L65 90 102 84V120L65 127 28 120Z" fill="#2f6fd6" stroke="#1f4a9c" stroke-width="2"/><path d="M65 90v37" stroke="#1f4a9c" stroke-width="2"/><text x="47" y="109" font-size="10" fill="#fff" font-weight="800" text-anchor="middle" font-family="Nunito,sans-serif">HSK5</text><ellipse cx="32" cy="98" rx="10" ry="16" fill="#2b3040" transform="rotate(-20 32 98)"/><ellipse cx="98" cy="98" rx="10" ry="16" fill="#2b3040" transform="rotate(20 98 98)"/><circle cx="38" cy="24" r="11" fill="#2b3040"/><circle cx="92" cy="24" r="11" fill="#2b3040"/><circle cx="65" cy="50" r="31" fill="#fff" stroke="#2b3040" stroke-width="1.5"/><ellipse cx="51" cy="48" rx="8" ry="10" fill="#2b3040" transform="rotate(25 51 48)"/><ellipse cx="79" cy="48" rx="8" ry="10" fill="#2b3040" transform="rotate(-25 79 48)"/><path d="M46 48q5-5 10 0M74 48q5-5 10 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="65" cy="58" rx="5" ry="3.5" fill="#2b3040"/><path d="M59 64q6 6 12 0" stroke="#2b3040" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="43" cy="62" r="5" fill="#f6b3c2" opacity=".8"/><circle cx="87" cy="62" r="5" fill="#f6b3c2" opacity=".8"/></svg>`;
+  const panda=PANDA("panda");
   const nav=`<svg width="0" height="0"></svg>`;
-  $("view").innerHTML=`${defs}<div class="hero">${scene}<div class="ht"><h1>HSK5</h1><svg class="sw" viewBox="0 0 520 44"><path d="M10 30C150 12 380 6 510 14" stroke="url(#sw)" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M190 40C290 30 370 30 440 34" stroke="#9db3e8" stroke-width="4" stroke-linecap="round" fill="none"/></svg><p>Learn Chinese · Go Further</p></div></div>
+  $("view").innerHTML=`${defs}<div class="hero">${scene}<div class="petals">${Array.from({length:10},(_,i)=>`<i style="left:${8+i*9}%;animation-duration:${7+i%4*2}s;animation-delay:${i*.9}s"></i>`).join("")}</div><div class="ht"><h1>HSK5</h1><svg class="sw" viewBox="0 0 520 44"><path d="M10 30C150 12 380 6 510 14" stroke="url(#sw)" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M190 40C290 30 370 30 440 34" stroke="#9db3e8" stroke-width="4" stroke-linecap="round" fill="none"/></svg><p>Learn Chinese · Go Further</p></div></div>
   <div class="feats">${F.map((f,i)=>`<div class="card feat"><svg class="ill" viewBox="0 0 125 90">${ill[i]}</svg><h3>${f[1]}</h3><p>${f[2]}</p><button class="pri" data-go="${f[0]}">${f[3]}</button></div>`).join("")}</div>
-  <div class="card banner">${bam("left:0")}${bam("right:0;transform:scaleX(-1)")}<div class="pandaw">${panda}<div><h2>Keep going!</h2><p>Your Chinese journey starts here!</p></div></div>
+  <div class="card banner">${bam("left:0")}${bam("right:0;transform:scaleX(-1)")}<div class="pandaw"><div class="hello">Hi there! Ready to learn? 🌸</div>${panda}<div><h2>Keep going!</h2><p>Your Chinese journey starts here!</p></div></div>
   <div class="prog"><div class="ring" style="--p:${pct()}"><span>${pct()}%</span></div><div style="flex:1"><b>Your Learning Progress</b><div class="pbar"><i style="width:${pct()}%"></i></div>🏆 Aim high. Reach HSK5!</div></div></div>`;
 }
 function gram(){
@@ -274,14 +313,14 @@ function ptest(){
 function prog(){
   const xp=Object.keys(st.sc).length,n=Object.keys(st.fin).length;
   const nm=id=>({g:i=>D[i][1],v:i=>vt(U[i])+" (MCQ)",w:i=>vt(U[i])+" (HSK 5)",x:i=>"Radicals · "+rgt(i),r:i=>R[i][0],t:()=>"Mixed test"})[id[0]](+id.slice(1));
-  $("view").innerHTML=`<h2 class="pg">My progress</h2><div class="stats"><div class="card"><b>${pct()}%</b>Course completed</div><div class="card"><b>${xp}</b>Points</div><div class="card"><b>${n}</b>Sets finished</div></div><div class="card">${n?Object.keys(st.fin).map(id=>`<div>${st.fin[id]>=0?"✅":""} ${nm(id)}: <b>${st.fin[id]}</b> correct</div>`).join(""):"You haven't finished any set yet. Start with Vocabulary!"}</div><p style="text-align:center"><button class="sec" id="rs">Reset progress</button></p>`;
+  $("view").innerHTML=`<h2 class="pg">My progress</h2><div class="stats"><div class="card"><b>${pct()}%</b>Course completed</div><div class="card"><b>${xp}</b>Points</div><div class="card"><b>${n}</b>Sets finished</div></div><h3 class="rh">My stickers</h3><div class="stk">${[["🌱","First steps","Finish 1 set",n>=1],["🐼","Panda pal","Finish 5 sets",n>=5],["🌸","Blossom","Finish 10 sets",n>=10],["⭐","Star learner","Earn 100 points",xp>=100],["🏆","HSK hero","Complete 50%",pct()>=50]].map(k=>`<div class="sticker ${k[3]?"on":""}"><span>${k[0]}</span><b>${k[1]}</b><small>${k[2]}</small></div>`).join("")}</div><div class="card" style="margin-top:14px">${n?Object.keys(st.fin).map(id=>`<div>${st.fin[id]>=0?"✅":""} ${nm(id)}: <b>${st.fin[id]}</b> correct</div>`).join(""):"You haven't finished any set yet. Start with Vocabulary!"}</div><p style="text-align:center"><button class="sec" id="rs">Reset progress</button></p>`;
   $("rs").onclick=()=>{if(confirm("Delete all saved progress?")){st={sc:{},fin:{}};save();render()}};
 }
 
 // ---------- Lesson player ----------
 function lesson(){
   const u=unit(cur),P=u.pages.length,N=u.qs.length,n=P+N+1;
-  let h=`<div class="wrap"><button class="ghost" id="back">← Back</button><div class="card"><div class="meta"><b>${u.title}</b><span>${step+1}/${n}</span></div><div class="bar"><i style="width:${(step+1)/n*100}%"></i></div>`;
+  let h=`<div class="wrap"><button class="ghost" id="back">← Back</button><div class="card"><div class="meta"><b>${u.title}</b><span>${step+1}/${n}</span></div><div class="bar"><i style="width:${(step+1)/n*100}%"></i></div><div class="buddy">${PANDA("bp")}<div class="say" id="say">${step<P?HI[step%3]:step<P+N?GO[(step-P)%3]:"All done! Let's see how you did 🎉"}</div></div>`;
   if(step<P)h+=u.pages[step];
   else if(step<P+N){
     const i=step-P,q=u.qs[i],t=q[0];
@@ -293,7 +332,7 @@ function lesson(){
   }else{
     const s=res.filter(Boolean).length;
     if(!(st.fin[cur]>=s)){st.fin[cur]=s;save()}
-    h+=`<div class="big">${s>=N*.85?"🎉":s>=N*.6?"👍":"🌱"}</div><div class="score">${s} / ${N}</div><p style="text-align:center">${s>=N*.85?"Excellent! You know this part very well.":s>=N*.6?"Good work! Review the questions you missed.":"Keep going! Review the lesson and try again."}</p><div class="nav"><button class="sec" id="rt">Try again</button>${u.next?`<button class="sec" id="nxu">${u.nextLabel}</button>`:""}<button class="pri" id="bk">Done</button></div>`;
+    h+=`${s>=N*.85?`<div class="confetti">${conf()}</div>`:""}<div class="big">${s>=N*.85?"🎉":s>=N*.6?"👍":"🌱"}</div><div class="score">${s} / ${N}</div><p style="text-align:center">${s>=N*.85?"Wow, you're a star! Panda is dancing for you 🐼🎉":s>=N*.6?"Great job! Panda is proud of you 🌸 Check the ones you missed.":"Every try makes you stronger 🌱 Read the lesson again and try once more!"}</p><div class="nav"><button class="sec" id="rt">Try again</button>${u.next?`<button class="sec" id="nxu">${u.nextLabel}</button>`:""}<button class="pri" id="bk">Done</button></div>`;
   }
   h+=`</div>`;
   if(step<P+N)h+=`<div class="nav"><button class="sec" id="pv" ${step&&step<=P?"":"hidden"}>← Previous</button><button class="pri" id="nx" ${step>=P?"disabled":""}>${step==P-1?"Start practice →":step==P+N-1?"See results →":"Next →"}</button></div>`;
@@ -311,7 +350,7 @@ function drill(i,q){
   const fb=$("fb");let show;
   const fin=ok=>{
     if(res[i]==null){res[i]=ok?1:0;if(ok){st.sc[cur+":"+i]=1;save()}}
-    fb.textContent=ok?GOOD[i%4]:"Not quite. Answer: "+show;fb.style.color=ok?"var(--ok)":"var(--bad)";
+    fb.textContent=ok?GOOD[i%4]:"Not quite. Answer: "+show;$("say").textContent=ok?CHEER[rnd(CHEER.length)]:OOPS[rnd(OOPS.length)];$("say").parentElement.classList.remove("hop");void $("say").parentElement.offsetWidth;$("say").parentElement.classList.add("hop");fb.style.color=ok?"var(--ok)":"var(--bad)";
     $("area").classList.add("lock");if($("in"))$("in").disabled=true;$("nx").disabled=false;
   };
   if(q[0]=="c"){show=q[2][q[3]];
