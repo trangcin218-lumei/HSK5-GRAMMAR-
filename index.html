@@ -22,19 +22,9 @@ button{font:inherit;color:inherit;cursor:pointer}button[hidden]{display:none}
 #me{width:42px;height:42px;border-radius:50%;border:0;background:var(--btn2);color:#fff;font-size:1.2rem}
 main{max-width:1100px;margin:0 auto;padding:22px 16px 60px}
 .card{background:rgba(255,255,255,.88);border:1px solid var(--line);border-radius:22px;padding:22px;box-shadow:0 8px 24px #3e69b414}
-.hero{position:relative;text-align:center;padding:34px 16px 22px;overflow:hidden;border-radius:26px;background:linear-gradient(#e6effc,#f3f7fe)}
-.hero svg.sc{position:absolute;inset:0;width:100%;height:100%}.hero>*:not(svg){position:relative}
-.hero h1{margin:0;font:400 clamp(4rem,12vw,7rem)/1 "Kaushan Script",cursive;color:var(--blue);text-shadow:2px 3px 0 #c8d8f3}
-.hero p{margin:6px 0 0;font:400 clamp(1.3rem,3.5vw,2rem) "Kaushan Script",cursive;color:var(--btn)}
-.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:22px 0}
-.feat{text-align:center;padding:20px 16px}.feat .ic{width:84px;height:84px;border-radius:50%;margin:0 auto 8px;display:grid;place-items:center;font-size:40px;background:linear-gradient(#f4f8ff,#dde9fb)}
-.feat h3{margin:4px 0;color:var(--blue)}.feat p{margin:0 0 14px;color:var(--mute);font-size:.92rem}
 .pri{padding:11px 22px;border:0;border-radius:999px;background:linear-gradient(#3b7be6,var(--btn2));color:#fff;font-weight:800;box-shadow:0 4px 10px #2f6fd650}
 .pri:disabled{opacity:.4;box-shadow:none;cursor:default}
 .sec{padding:10px 20px;border:1.5px solid var(--line);border-radius:999px;background:#fff;font-weight:700}
-.banner{display:grid;grid-template-columns:1.2fr 1fr;gap:18px;align-items:center}
-.pandaw{display:flex;align-items:center;gap:14px}.panda{font-size:74px;line-height:1}
-.banner h2{margin:0;font:400 2.4rem "Kaushan Script",cursive;color:var(--blue)}.banner p{margin:0;font:400 1.3rem "Kaushan Script",cursive;color:var(--btn)}
 .prog{display:flex;gap:16px;align-items:center;border-left:2px solid var(--line);padding-left:18px}
 .ring{width:96px;height:96px;border-radius:50%;display:grid;place-items:center;flex:none;background:conic-gradient(var(--btn) calc(var(--p)*1%),#dfe8f6 0)}
 .ring span{width:72px;height:72px;border-radius:50%;background:#fff;display:grid;place-items:center;font-weight:800;font-size:1.2rem}
@@ -79,6 +69,19 @@ td.w{font:700 1.25rem "Noto Sans SC",sans-serif;white-space:nowrap}td.w small{di
 .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px}.stats .card{text-align:center}.stats b{display:block;font-size:1.8rem;color:var(--btn)}
 footer{margin-top:26px;font-size:.85rem;color:var(--mute);text-align:center}
 @media(max-width:700px){.banner{grid-template-columns:1fr}.prog{border-left:0;padding-left:0}.levels{grid-template-columns:repeat(4,82%)}}
+.hero{position:relative;min-height:390px;border-radius:26px;overflow:hidden;background:linear-gradient(#eaf2fd,#f7faff);border:1px solid var(--line)}
+.hero .bg{position:absolute;inset:0;width:100%;height:100%}
+.ht{position:relative;text-align:center;padding:30px 16px 0}
+.hero h1{margin:0;font:400 clamp(5rem,15vw,9rem)/1 "Kaushan Script",cursive;color:#2a4f9f;text-shadow:3px 4px 0 #cbdaf5;transform:rotate(-3deg)}
+.hero p{margin:-6px 0 0;font:400 clamp(1.4rem,4vw,2.2rem) "Kaushan Script",cursive;color:#2f5fb0;transform:rotate(-2deg)}
+.feats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:-34px 4px 20px;position:relative}
+.feat{text-align:center;padding:16px 16px 20px;background:linear-gradient(#ffffffee,#f1f6feee)}
+.feat .ill{width:150px;height:104px}
+.feat h3{margin:2px 0;color:var(--blue);font-size:1.25rem}.feat p{margin:0 0 14px;color:var(--mute);font-size:.92rem;font-weight:600}
+.banner{position:relative;overflow:hidden;display:grid;grid-template-columns:1.25fr 1fr;gap:18px;align-items:center;padding:14px 84px 14px 22px;background:linear-gradient(#f4f8ff,#e6eefb)}
+.bam{position:absolute;bottom:0;height:100%;width:90px;opacity:.9;pointer-events:none}
+.pandaw{position:relative;display:flex;align-items:center;gap:16px;padding-left:70px}.panda{width:132px;height:132px;flex:none}
+.banner h2{margin:0;font:400 2.7rem/1.1 "Kaushan Script",cursive;color:var(--blue);transform:rotate(-3deg)}.banner p{margin:2px 0 0;font:400 1.4rem "Kaushan Script",cursive;color:var(--btn)}
 </style>
 </head>
 <body>
@@ -195,7 +198,7 @@ function unit(id){
 }
 
 // ---------- Pages ----------
-const NAV=[["h","🏠 Home"],["v","📖 Vocabulary"],["g","🧩 Grammar"],["x","汉 Chinese Radical"],["t","📋 Practice Test"]];
+const NAV=[["h","🏠 Home"],["v","📖 Vocabulary"],["g","🧩 Grammar"],["x","字 Chinese Radical"],["t","☑️ Practice Test"]];
 const TOTAL=()=>D.length+U.length*2+RG.length+R.length;
 function render(){
   $("nav").innerHTML=NAV.map(t=>`<button class="${tab==t[0]?"on":""}" data-t="${t[0]}">${t[1]}</button>`).join("");
@@ -212,11 +215,40 @@ function item(id,title,sub,n){
 }
 function pct(){return Math.round(Object.keys(st.fin).filter(i=>i!="t0").length/TOTAL()*100)}
 function home(){
-  const F=[["v","📖","Vocabulary","Learn essential words for HSK5","Start Learning →"],["g","📜","Grammar","Master key grammar structures","Start Learning →"],["x","🔍","Chinese Radical","Explore radicals and build characters","Start Learning →"],["t","🎯","Practice Test","Check your progress with real tests","Start Test →"]];
-  const sc=`<svg class="sc" viewBox="0 0 1000 300" preserveAspectRatio="xMidYMid slice"><circle cx="840" cy="70" r="34" fill="#f8d9c6"/><path d="M0 230 L120 150 L220 210 L340 130 L470 220 L560 170 L700 230 L1000 150 V300 H0Z" fill="#d3e0f4" opacity=".8"/><path d="M0 260 L150 200 L300 250 L470 190 L650 255 L820 195 L1000 250 V300 H0Z" fill="#bdd0ec" opacity=".85"/><path d="M780 215h90v6h-90zM790 190h70l-12-16h-46zM800 190h50v25h-50z" fill="#8fa9d4"/><path d="M-10 60 C80 70 130 40 230 70" stroke="#6b6f94" stroke-width="5" fill="none"/>${[[40,80],[90,60],[140,85],[190,62],[60,110],[120,115],[210,88],[20,40]].map(p=>`<circle cx="${p[0]}" cy="${p[1]}" r="11" fill="#b7c6f1" opacity=".9"/><circle cx="${p[0]}" cy="${p[1]}" r="3" fill="#8e9fdc"/>`).join("")}</svg>`;
-  $("view").innerHTML=`<div class="hero">${sc}<h1>HSK5</h1><p>Learn Chinese · Go Further</p><div style="height:70px"></div></div>
-  <div class="feats">${F.map(f=>`<div class="card feat"><div class="ic">${f[1]}</div><h3>${f[2]}</h3><p>${f[3]}</p><button class="pri" data-go="${f[0]}">${f[4]}</button></div>`).join("")}</div>
-  <div class="card banner"><div class="pandaw"><div class="panda">🐼📘</div><div><h2>Keep going!</h2><p>Your Chinese journey starts here!</p></div></div>
+  const fl=(x,y,sc,r)=>`<use href="#fl" transform="translate(${x} ${y}) rotate(${r}) scale(${sc})"/>`;
+  const defs=`<svg width="0" height="0" style="position:absolute"><defs>
+  <g id="fl"><g fill="#c7d4f8" stroke="#93a8e8" stroke-width=".7"><ellipse cy="-9" rx="6" ry="9"/><ellipse cy="-9" rx="6" ry="9" transform="rotate(72)"/><ellipse cy="-9" rx="6" ry="9" transform="rotate(144)"/><ellipse cy="-9" rx="6" ry="9" transform="rotate(216)"/><ellipse cy="-9" rx="6" ry="9" transform="rotate(288)"/></g><circle r="3" fill="#6f86d6"/></g>
+  <radialGradient id="sun"><stop offset="0" stop-color="#fbd2b6"/><stop offset="1" stop-color="#fbe8da"/></radialGradient>
+  <linearGradient id="m1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#a9c0e4"/><stop offset="1" stop-color="#e3edfa"/></linearGradient>
+  <linearGradient id="m2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6f9ccb"/><stop offset="1" stop-color="#cfe0f4"/></linearGradient>
+  <linearGradient id="wt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d6e6f8"/><stop offset="1" stop-color="#f1f6fd"/></linearGradient>
+  <linearGradient id="sw" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#7da2e8" stop-opacity="0"/><stop offset=".3" stop-color="#2d54a6"/><stop offset="1" stop-color="#7da2e8" stop-opacity=".2"/></linearGradient>
+  <linearGradient id="fg" x1="480" x2="760" y1="0" y2="0" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="fd" maskUnits="userSpaceOnUse" x="0" y="0" width="1150" height="420"><rect width="1150" height="420" fill="url(#fg)"/></mask></defs></svg>`;
+  const scene=`<svg class="bg" viewBox="0 0 1150 420" preserveAspectRatio="xMidYMid slice"><g transform="translate(0 70)"><circle cx="885" cy="100" r="40" fill="url(#sun)"/>
+  <g mask="url(#fd)"><path d="M520 260L640 175 720 225 820 140 930 205 1010 150 1150 235V410H520Z" fill="url(#m1)"/><path d="M700 285L840 195 960 250 1060 205 1150 255V410H700Z" fill="url(#m2)" opacity=".8"/>
+  <rect x="0" y="275" width="1150" height="130" fill="url(#wt)"/></g><ellipse cx="985" cy="272" rx="110" ry="14" fill="#7fa6cf"/>
+  <path d="M900 272l12-48 12 48zM922 272l10-38 10 38zM1060 272l11-44 11 44z" fill="#3f7189"/>
+  <rect x="955" y="236" width="62" height="36" fill="#eef3fa" stroke="#6e88b8"/><path d="M965 236v36M985 236v36M1005 236v36" stroke="#6e88b8"/>
+  <path d="M938 236L986 208 1034 236Q986 228 938 236Z" fill="#587db4"/><path d="M952 210L986 186 1020 210Q986 203 952 210Z" fill="#587db4"/><path d="M986 186v-12" stroke="#587db4" stroke-width="3"/>
+  <path d="M770 298q25 10 50 0l-6 9h-38z" fill="#7b8fb5"/><path d="M600 300h60M700 315h80M880 305h70" stroke="#c4d6ee" stroke-width="2"/>
+  <path d="M690 80q8-9 16 0q8-9 16 0M740 60q6-7 12 0q6-7 12 0M780 95q6-7 12 0q6-7 12 0" stroke="#5b6f9b" stroke-width="2" fill="none"/></g>
+  <path d="M-10 22C60 30 120 80 250 125M60 38C90 10 120 0 165 6M125 88C150 130 160 160 152 195M175 105C225 85 265 62 305 72" stroke="#5d6082" stroke-width="7" stroke-linecap="round" fill="none"/>
+  ${[[40,52,1.1,0],[95,30,1.3,20],[150,10,1,40],[75,96,1,10],[132,72,1.5,30],[192,106,1.2,50],[238,86,1,70],[290,72,1.1,15],[152,178,1.1,60],[162,142,.9,0],[20,112,1.2,25],[62,152,1,45]].map(f=>fl(...f)).join("")}
+  <g fill="#c7d4f8"><ellipse cx="320" cy="160" rx="5" ry="8" transform="rotate(30 320 160)"/><ellipse cx="365" cy="240" rx="4" ry="7"/><ellipse cx="70" cy="240" rx="5" ry="8"/></g>
+  <path d="M330 262C480 244 700 238 830 244" stroke="url(#sw)" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M520 276C620 268 700 268 760 272" stroke="#9db3e8" stroke-width="4" stroke-linecap="round" fill="none"/></svg>`;
+  const T=(x,y,t,sz,extra="")=>`<text x="${x}" y="${y}" font-size="${sz}" fill="#2d54a6" text-anchor="middle" font-family="Noto Sans SC,sans-serif" font-weight="700" ${extra}>${t}</text>`;
+  const ill=[
+   `<ellipse cx="60" cy="80" rx="52" ry="12" fill="#dfe9f9"/><path d="M8 24Q34 14 60 24V76Q34 66 8 76Z" fill="#fff" stroke="#3d62b0" stroke-width="3" stroke-linejoin="round"/><path d="M112 24Q86 14 60 24V76Q86 66 112 76Z" fill="#fff" stroke="#3d62b0" stroke-width="3" stroke-linejoin="round"/>${T(34,52,"词汇",16)}<path d="M70 38h30M70 48h30M70 58h22" stroke="#9db6e6" stroke-width="2.5"/><path d="M96 66L116 30l8 5-19 36z" fill="#f2a33a" stroke="#c9801c" stroke-width="1.5"/><path d="M118 10v9M123 15h-9M108 14l3 6" stroke="#f2b84a" stroke-width="2.5" stroke-linecap="round"/>`,
+   `<ellipse cx="60" cy="80" rx="52" ry="12" fill="#dfe9f9"/><rect x="26" y="18" width="70" height="58" rx="4" fill="#ecd7a8" stroke="#a98852" stroke-width="2"/><rect x="18" y="12" width="12" height="70" rx="6" fill="#d9bb7e" stroke="#a98852" stroke-width="2"/><rect x="92" y="12" width="12" height="70" rx="6" fill="#d9bb7e" stroke="#a98852" stroke-width="2"/>${T(61,57,"语法",22)}<ellipse cx="100" cy="76" rx="16" ry="8" fill="#fff" stroke="#cfdcf2"/><ellipse cx="90" cy="72" rx="9" ry="7" fill="#fff"/>`,
+   `<ellipse cx="60" cy="80" rx="52" ry="12" fill="#dfe9f9"/><rect x="18" y="12" width="66" height="66" fill="#fff" stroke="#6f86b8" stroke-width="2"/><path d="M51 12v66M18 45h66" stroke="#d3def2" stroke-dasharray="3 3"/>${T(51,63,"汉",48)}<circle cx="88" cy="56" r="16" fill="#e8f2ff" fill-opacity=".75" stroke="#2f6fd6" stroke-width="4"/><path d="M100 68l15 15" stroke="#2f6fd6" stroke-width="6" stroke-linecap="round"/>`,
+   `<ellipse cx="60" cy="80" rx="52" ry="12" fill="#dfe9f9"/><rect x="20" y="14" width="58" height="68" rx="6" fill="#fff" stroke="#3d62b0" stroke-width="3"/><rect x="36" y="8" width="26" height="11" rx="3" fill="#3d62b0"/>${[34,48,62].map(y=>`<path d="M28 ${y}l4 4 7-8" stroke="#2f6fd6" stroke-width="2.5" fill="none"/><path d="M46 ${y}h24" stroke="#b9c9e8" stroke-width="3"/>`).join("")}<circle cx="90" cy="60" r="17" fill="#e95a6a"/><circle cx="90" cy="60" r="12" fill="#fff"/><circle cx="90" cy="60" r="7" fill="#e95a6a"/><circle cx="90" cy="60" r="3" fill="#fff"/><path d="M90 60L112 38" stroke="#6b5a4a" stroke-width="3"/><path d="M104 30l12 2-3 12z" fill="#3d62b0"/>`];
+  const F=[["v","Vocabulary","Learn essential words for HSK5","Start Learning →"],["g","Grammar","Master key grammar structures","Start Learning →"],["x","Chinese Radical","Explore radicals and build characters","Start Learning →"],["t","Practice Test","Check your progress with real tests","Start Test →"]];
+  const bam=(x)=>`<svg class="bam" style="${x}" viewBox="0 0 90 130" preserveAspectRatio="xMidYMax meet"><g stroke="#8fc2a3" stroke-width="6" stroke-linecap="round"><path d="M20 130V10M48 130V30M74 130V50"/></g><g stroke="#5f9d7c" stroke-width="2"><path d="M14 40h12M14 80h12M42 60h12M42 100h12M68 80h12"/></g><g fill="#a9d4b7"><ellipse cx="34" cy="26" rx="14" ry="4" transform="rotate(-30 34 26)"/><ellipse cx="8" cy="46" rx="14" ry="4" transform="rotate(25 8 46)"/><ellipse cx="62" cy="48" rx="14" ry="4" transform="rotate(-25 62 48)"/><ellipse cx="84" cy="70" rx="12" ry="4" transform="rotate(20 84 70)"/></g></svg>`;
+  const panda=`<svg class="panda" viewBox="0 0 130 130"><ellipse cx="38" cy="120" rx="15" ry="9" fill="#2b3040"/><ellipse cx="92" cy="120" rx="15" ry="9" fill="#2b3040"/><ellipse cx="65" cy="96" rx="38" ry="30" fill="#fff" stroke="#2b3040" stroke-width="1.5"/><path d="M28 84L65 90 102 84V120L65 127 28 120Z" fill="#2f6fd6" stroke="#1f4a9c" stroke-width="2"/><path d="M65 90v37" stroke="#1f4a9c" stroke-width="2"/><text x="47" y="109" font-size="10" fill="#fff" font-weight="800" text-anchor="middle" font-family="Nunito,sans-serif">HSK5</text><ellipse cx="32" cy="98" rx="10" ry="16" fill="#2b3040" transform="rotate(-20 32 98)"/><ellipse cx="98" cy="98" rx="10" ry="16" fill="#2b3040" transform="rotate(20 98 98)"/><circle cx="38" cy="24" r="11" fill="#2b3040"/><circle cx="92" cy="24" r="11" fill="#2b3040"/><circle cx="65" cy="50" r="31" fill="#fff" stroke="#2b3040" stroke-width="1.5"/><ellipse cx="51" cy="48" rx="8" ry="10" fill="#2b3040" transform="rotate(25 51 48)"/><ellipse cx="79" cy="48" rx="8" ry="10" fill="#2b3040" transform="rotate(-25 79 48)"/><path d="M46 48q5-5 10 0M74 48q5-5 10 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="65" cy="58" rx="5" ry="3.5" fill="#2b3040"/><path d="M59 64q6 6 12 0" stroke="#2b3040" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="43" cy="62" r="5" fill="#f6b3c2" opacity=".8"/><circle cx="87" cy="62" r="5" fill="#f6b3c2" opacity=".8"/></svg>`;
+  const nav=`<svg width="0" height="0"></svg>`;
+  $("view").innerHTML=`${defs}<div class="hero">${scene}<div class="ht"><h1>HSK5</h1><p>Learn Chinese · Go Further</p></div></div>
+  <div class="feats">${F.map((f,i)=>`<div class="card feat"><svg class="ill" viewBox="0 0 125 90">${ill[i]}</svg><h3>${f[1]}</h3><p>${f[2]}</p><button class="pri" data-go="${f[0]}">${f[3]}</button></div>`).join("")}</div>
+  <div class="card banner">${bam("left:0")}${bam("right:0;transform:scaleX(-1)")}<div class="pandaw">${panda}<div><h2>Keep going!</h2><p>Your Chinese journey starts here!</p></div></div>
   <div class="prog"><div class="ring" style="--p:${pct()}"><span>${pct()}%</span></div><div style="flex:1"><b>Your Learning Progress</b><div class="pbar"><i style="width:${pct()}%"></i></div>🏆 Aim high. Reach HSK5!</div></div></div>`;
 }
 function gram(){
