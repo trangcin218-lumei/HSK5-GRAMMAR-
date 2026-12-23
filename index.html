@@ -125,12 +125,47 @@ h2.pg,.card h3,.feat h3,.item .t,.ucard>b,.q,.rh,.stats,#nav button,.pri,.sec,.b
 @keyframes hop{30%{transform:translateY(-14px) rotate(-6deg)}60%{transform:translateY(0) rotate(5deg)}}
 @media(max-width:700px){.hello{display:none}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* ---- soft & human layer (overrides) ---- */
+:root{--btn:#4a80d9;--btn2:#3a6cc2;--ok:#1f8a68;--bad:#b63c55;--line:#e1eaf7}
+body{font-size:17px;font-weight:500;line-height:1.7;color:#27375a}
+.card,.lvcol,.ucard{background:rgba(255,255,255,.8);backdrop-filter:blur(6px);border:1px solid #e2ebf8;box-shadow:0 8px 28px #7ea3e014}
+.top{background:rgba(255,255,255,.7);border-bottom:1px solid #e6eefa}
+#nav button{border:1px solid transparent;background:rgba(255,255,255,.7);font-weight:500;padding:10px 18px}
+#nav button:hover{transform:none;background:#fff}
+#nav button.on{background:var(--btn);box-shadow:0 4px 12px #4a80d833;font-weight:600}
+.pri{background:var(--btn);box-shadow:0 4px 14px #4a80d833;font-weight:500;padding:13px 26px}
+.pri:hover:not(:disabled){transform:none;background:#5a8ee3}.pri:active:not(:disabled){transform:scale(.98)}
+.pri.sm{padding:8px 18px;margin-top:8px;font-size:.92rem}
+.sec{border:1px solid var(--line);background:rgba(255,255,255,.85);font-weight:500;padding:12px 20px}.sec:hover{transform:none}
+.feat:hover{transform:translateY(-4px)}.feat::before{opacity:.55;animation:none}
+.feat .ill{animation-duration:6s}.panda{animation-duration:6s}
+.hero h1:hover{transform:rotate(-3deg)}
+.item{border:1px solid #e2ebf8;background:rgba(255,255,255,.9)}.item:hover{transform:translateY(-2px)}
+.item .t{font-weight:500}.ucard>b{font-weight:600}
+.petals i{opacity:.6;animation-duration:12s!important}
+.bar{height:8px;background:#e6eefa}
+h2.pg{font-weight:600;font-size:1.7rem}.card h3{font-weight:500}
+.q{font-size:1.2rem;font-weight:600;line-height:1.55}
+.o{position:relative;padding:15px 18px 15px 56px;font-size:1.08rem;font-weight:500;border:1.5px solid #dce7f6;border-radius:16px;margin-bottom:10px}
+.o::before{content:attr(data-k);position:absolute;left:14px;top:50%;transform:translateY(-50%);width:28px;height:28px;border-radius:50%;background:#eaf1fc;color:#4a6ca8;font:600 .9rem Fredoka,sans-serif;display:grid;place-items:center}
+.o:hover{background:#f4f8ff;transform:none}
+.o.ok{background:#e4f5ee;border-color:#7cc4a8;color:#1b6b52}.o.bad{background:#fdecef;border-color:#eba5b3;color:#9a3248}
+.o.ok::before{background:#7cc4a8;color:#fff}.o.bad::before{background:#eba5b3;color:#fff}
+.fb{font-weight:600;font-size:1rem}
+.tools{display:flex;justify-content:space-between;align-items:center;margin-top:8px}.tools small{color:var(--mute);font-weight:500}.tools .ghost{margin:0;font-weight:500;color:var(--mute)}
+.buddy.hop .bp{animation-duration:.5s}.say{font-weight:500;background:#f1f6fe;border:1px solid var(--line)}
+.sticker{border-width:1px}.sticker.on{animation:none}
+.fill input{border:1.5px solid #dce7f6;padding:13px 16px}
+button:focus-visible,input:focus-visible{outline:3px solid #9dbdf0;outline-offset:2px}
+.pandaw{padding-top:16px}.hello{top:-6px;left:140px}
+@media(max-width:700px){.hero .bl{width:44vw;opacity:.55}.fullhome .hero{min-height:300px}.fullhome .feats{margin-top:-40px}.top{gap:10px;padding:10px 14px}#nav{order:3;flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}#nav button{white-space:nowrap;flex:none}#me{margin-left:auto}body{font-size:16px}.o{padding:14px 14px 14px 52px}#nav button{padding:9px 14px}}
 </style>
 </head>
 <body>
 <div class="top"><div class="brand"><svg viewBox="0 0 48 48"><path d="M24 12c-4-3-10-3-16-1v26c6-2 12-2 16 1 4-3 10-3 16-1V11c-6-2-12-2-16 1z" fill="#e8f0fd" stroke="#2d54a6" stroke-width="2.5" stroke-linejoin="round"/><path d="M24 12v26" stroke="#2d54a6" stroke-width="2.5"/></svg><div><b>HSK5</b><small>Learn Chinese</small></div></div><nav id="nav"></nav><button id="me" type="button" aria-label="My progress">👤</button></div>
 <main><div id="view"></div>
-<footer>Every question answered correctly on the first try earns a point. Your progress is saved in this browser.</footer></main>
+<footer>Every correct first try earns a point. Your progress is saved on this device, so you can come back any time.</footer></main>
 <script src="grammar.js"></script>
 <script src="vocab.js"></script>
 <script src="radicals.js"></script>
@@ -153,6 +188,7 @@ function mc(p,c,pool){const o=sh([c,...sh(uniq(pool).filter(x=>x&&x!=c)).slice(0
 const PANDA=c=>`<svg class="${c}" viewBox="0 0 130 130"><ellipse cx="38" cy="120" rx="15" ry="9" fill="#2b3040"/><ellipse cx="92" cy="120" rx="15" ry="9" fill="#2b3040"/><ellipse cx="65" cy="96" rx="38" ry="30" fill="#fff" stroke="#2b3040" stroke-width="1.5"/><path d="M28 84L65 90 102 84V120L65 127 28 120Z" fill="#2f6fd6" stroke="#1f4a9c" stroke-width="2"/><path d="M65 90v37" stroke="#1f4a9c" stroke-width="2"/><text x="47" y="109" font-size="10" fill="#fff" font-weight="800" text-anchor="middle" font-family="Nunito,sans-serif">HSK5</text><ellipse cx="32" cy="98" rx="10" ry="16" fill="#2b3040" transform="rotate(-20 32 98)"/><ellipse cx="98" cy="98" rx="10" ry="16" fill="#2b3040" transform="rotate(20 98 98)"/><circle cx="38" cy="24" r="11" fill="#2b3040"/><circle cx="92" cy="24" r="11" fill="#2b3040"/><circle cx="65" cy="50" r="31" fill="#fff" stroke="#2b3040" stroke-width="1.5"/><ellipse cx="51" cy="48" rx="8" ry="10" fill="#2b3040" transform="rotate(25 51 48)"/><ellipse cx="79" cy="48" rx="8" ry="10" fill="#2b3040" transform="rotate(-25 79 48)"/><path d="M46 48q5-5 10 0M74 48q5-5 10 0" stroke="#fff" stroke-width="2.4" fill="none" stroke-linecap="round"/><ellipse cx="65" cy="58" rx="5" ry="3.5" fill="#2b3040"/><path d="M59 64q6 6 12 0" stroke="#2b3040" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="43" cy="62" r="5" fill="#f6b3c2" opacity=".8"/><circle cx="87" cy="62" r="5" fill="#f6b3c2" opacity=".8"/></svg>`;
 const CHEER=["Yay! You got it! 🌸","Super! 🐼✨","Wow, so smart! 💙","Panda is proud! 🎋","Amazing! ⭐"],OOPS=["Oopsie! Next time for sure 🌱","Almost there! Keep going 💪","No worries, mistakes help us learn 🐼"];
 const HI=["Let's learn together! 🐼","Take your time, no rush 🌸","Ooh, this one is useful! ✨"],GO=["You can do it! 💪","Think carefully… 🤔","Take a deep breath 🌸"];
+const hi=()=>{const h=new Date().getHours();return (h<12?"Good morning ☀️":h<18?"Good afternoon 🌤️":"Good evening 🌙")+"! A little Chinese today?"};
 const conf=()=>Array.from({length:16},(_,i)=>`<i class="cf" style="left:${rnd(100)}%;animation-delay:${(i*.12).toFixed(2)}s">${["🌸","✨","💙","⭐"][i%4]}</i>`).join("");
 // ---------- Radical data ----------
 const RL=[];
@@ -252,7 +288,7 @@ function render(){
   document.querySelectorAll("#nav button").forEach(x=>x.onclick=()=>{tab=x.dataset.t;cur=null;render()});
   document.body.className=(tab=="h"&&cur==null)?"fullhome":"";
   if(cur!=null)lesson();else({h:home,v:vocab,g:gram,x:radical,t:ptest,p:prog})[tab]();
-  document.querySelectorAll(".item").forEach(x=>x.onclick=()=>{cur=x.dataset.id;step=0;res=[];render()});
+  document.querySelectorAll(".item,.go").forEach(x=>x.onclick=()=>{cur=x.dataset.id;st.last=cur;save();step=0;res=[];render()});
   document.querySelectorAll("[data-go]").forEach(x=>x.onclick=()=>{tab=x.dataset.go;cur=null;render()});
   document.querySelectorAll(".rc").forEach(x=>x.onclick=()=>{const r=RL[+x.dataset.i];document.querySelectorAll(".rc").forEach(y=>y.classList.remove("on"));x.classList.add("on");$("rd").innerHTML=`<b class="zh" style="font-size:1.6rem">${r.c}</b> · ${r.py} · ${r.m}<br><span class="zh">e.g. ${r.ex.join(" ")}</span>`});
   window.scrollTo(0,0);
@@ -294,26 +330,26 @@ function home(){
   const nav=`<svg width="0" height="0"></svg>`;
   $("view").innerHTML=`${defs}<div class="hero">${scene}<div class="petals">${Array.from({length:10},(_,i)=>`<i style="left:${8+i*9}%;animation-duration:${7+i%4*2}s;animation-delay:${i*.9}s"></i>`).join("")}</div><div class="ht"><h1>HSK5</h1><svg class="sw" viewBox="0 0 520 44"><path d="M10 30C150 12 380 6 510 14" stroke="url(#sw)" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M190 40C290 30 370 30 440 34" stroke="#9db3e8" stroke-width="4" stroke-linecap="round" fill="none"/></svg><p>Learn Chinese · Go Further</p></div></div>
   <div class="feats">${F.map((f,i)=>`<div class="card feat"><svg class="ill" viewBox="0 0 125 90">${ill[i]}</svg><h3>${f[1]}</h3><p>${f[2]}</p><button class="pri" data-go="${f[0]}">${f[3]}</button></div>`).join("")}</div>
-  <div class="card banner">${bam("left:0")}${bam("right:0;transform:scaleX(-1)")}<div class="pandaw"><div class="hello">Hi there! Ready to learn? 🌸</div>${panda}<div><h2>Keep going!</h2><p>Your Chinese journey starts here!</p></div></div>
+  <div class="card banner">${bam("left:0")}${bam("right:0;transform:scaleX(-1)")}<div class="pandaw"><div class="hello">${hi()}</div>${panda}<div><h2>Keep going!</h2><p>Your Chinese journey starts here!</p>${st.last&&unit(st.last)?`<button class="go pri sm" data-id="${st.last}">Continue: ${unit(st.last).title} →</button>`:`<button class="go pri sm" data-id="v0">Start with Lesson 51 →</button>`}</div></div>
   <div class="prog"><div class="ring" style="--p:${pct()}"><span>${pct()}%</span></div><div style="flex:1"><b>Your Learning Progress</b><div class="pbar"><i style="width:${pct()}%"></i></div>🏆 Aim high. Reach HSK5!</div></div></div>`;
 }
 function gram(){
   const C=["#7fa8e8","#5d8fe0","#3f74cf","#2d54a6"];
-  $("view").innerHTML=`<h2 class="pg">Grammar by level</h2><p class="sub">Each point has a short lesson and 15 practice questions.</p><div class="levels">${STAGES.map((s,i)=>`<div class="lvcol"><h3 style="--c:${C[i]}">${s}</h3>${D.map((d,k)=>d[0]==i?item("g"+k,d[1],"",15):"").join("")}</div>`).join("")}</div>`;
+  $("view").innerHTML=`<h2 class="pg">Grammar by level</h2><p class="sub">Pick a point and take it one step at a time. Each has a short lesson and 15 practice questions.</p><div class="levels">${STAGES.map((s,i)=>`<div class="lvcol"><h3 style="--c:${C[i]}">${s}</h3>${D.map((d,k)=>d[0]==i?item("g"+k,d[1],"",15):"").join("")}</div>`).join("")}</div>`;
 }
 function vocab(){
-  $("view").innerHTML=`<h2 class="pg">Vocabulary by lesson</h2><p class="sub">Lessons 51–70 of the HSK 5 coursebook. Each lesson has a detailed word table and 20 multiple-choice questions, followed by 10 HSK 5-style questions.</p><div class="grid">${U.map((w,k)=>`<div class="ucard"><b>${w.n?"Lesson "+w.n:"Extra words"} <span class="zh">${w.zh}</span></b><span>${w.n?w.en+" · ":""}${w.w.length} words</span>${item("v"+k,"Learn + 20 MCQ","",20)}${item("w"+k,"HSK 5 practice","",10)}</div>`).join("")}</div>`;
+  $("view").innerHTML=`<h2 class="pg">Vocabulary by lesson</h2><p class="sub">Pick a lesson to begin. You will read the words first, then try 20 quick questions, and finish with 10 HSK 5-style ones.</p><div class="grid">${U.map((w,k)=>`<div class="ucard"><b>${w.n?"Lesson "+w.n:"Extra words"} <span class="zh">${w.zh}</span></b><span>${w.n?w.en+" · ":""}${w.w.length} words</span>${item("v"+k,"Learn + 20 MCQ","",20)}${item("w"+k,"HSK 5 practice","",10)}</div>`).join("")}</div>`;
 }
 function radical(){
-  $("view").innerHTML=`<h2 class="pg">Chinese Radicals</h2><p class="sub">All 214 Kangxi radicals. Tap a radical to see its meaning, then practise by stroke group.</p><div class="card"><div class="rd" id="rd">Tap any radical below.</div>${RG.map((_,g)=>`<div class="rh">${rgt(g)}</div><div class="chips">${RL.map((r,i)=>RG[g].includes(r.s)?`<button class="rc" data-i="${i}" title="${r.m}">${r.c.split(" ")[0]}</button>`:"").join("")}</div>`).join("")}</div><h3 class="rh" style="margin-top:20px">Practice</h3><div class="grid">${RG.map((_,g)=>item("x"+g,rgt(g),rgs(g).length+" radicals",15)).join("")}</div>`;
+  $("view").innerHTML=`<h2 class="pg">Chinese Radicals</h2><p class="sub">Tap any radical to peek at its meaning, then practise a few at a time.</p><div class="card"><div class="rd" id="rd">Tap any radical below.</div>${RG.map((_,g)=>`<div class="rh">${rgt(g)}</div><div class="chips">${RL.map((r,i)=>RG[g].includes(r.s)?`<button class="rc" data-i="${i}" title="${r.m}">${r.c.split(" ")[0]}</button>`:"").join("")}</div>`).join("")}</div><h3 class="rh" style="margin-top:20px">Practice</h3><div class="grid">${RG.map((_,g)=>item("x"+g,rgt(g),rgs(g).length+" radicals",15)).join("")}</div>`;
 }
 function ptest(){
-  $("view").innerHTML=`<h2 class="pg">Practice Test</h2><p class="sub">A mixed test and reading comprehension by topic.</p><div class="grid">${item("t0","Mixed test","20 questions: vocabulary, grammar, radicals, reading",20)}</div><h3 class="rh" style="margin-top:20px">Reading by topic</h3><div class="grid">${R.map((r,k)=>item("r"+k,r[0],r[1]+" · "+r[2].length+" passages",r[2].length)).join("")}</div>`;
+  $("view").innerHTML=`<h2 class="pg">Practice Test</h2><p class="sub">Ready for a challenge? Try a mixed test, or read a short passage on a topic you like.</p><div class="grid">${item("t0","Mixed test","20 questions: vocabulary, grammar, radicals, reading",20)}</div><h3 class="rh" style="margin-top:20px">Reading by topic</h3><div class="grid">${R.map((r,k)=>item("r"+k,r[0],r[1]+" · "+r[2].length+" passages",r[2].length)).join("")}</div>`;
 }
 function prog(){
   const xp=Object.keys(st.sc).length,n=Object.keys(st.fin).length;
   const nm=id=>({g:i=>D[i][1],v:i=>vt(U[i])+" (MCQ)",w:i=>vt(U[i])+" (HSK 5)",x:i=>"Radicals · "+rgt(i),r:i=>R[i][0],t:()=>"Mixed test"})[id[0]](+id.slice(1));
-  $("view").innerHTML=`<h2 class="pg">My progress</h2><div class="stats"><div class="card"><b>${pct()}%</b>Course completed</div><div class="card"><b>${xp}</b>Points</div><div class="card"><b>${n}</b>Sets finished</div></div><h3 class="rh">My stickers</h3><div class="stk">${[["🌱","First steps","Finish 1 set",n>=1],["🐼","Panda pal","Finish 5 sets",n>=5],["🌸","Blossom","Finish 10 sets",n>=10],["⭐","Star learner","Earn 100 points",xp>=100],["🏆","HSK hero","Complete 50%",pct()>=50]].map(k=>`<div class="sticker ${k[3]?"on":""}"><span>${k[0]}</span><b>${k[1]}</b><small>${k[2]}</small></div>`).join("")}</div><div class="card" style="margin-top:14px">${n?Object.keys(st.fin).map(id=>`<div>${st.fin[id]>=0?"✅":""} ${nm(id)}: <b>${st.fin[id]}</b> correct</div>`).join(""):"You haven't finished any set yet. Start with Vocabulary!"}</div><p style="text-align:center"><button class="sec" id="rs">Reset progress</button></p>`;
+  $("view").innerHTML=`<h2 class="pg">How you're doing</h2><div class="stats"><div class="card"><b>${pct()}%</b>Course completed</div><div class="card"><b>${xp}</b>Points</div><div class="card"><b>${n}</b>Sets finished</div></div><h3 class="rh">My stickers</h3><div class="stk">${[["🌱","First steps","Finish 1 set",n>=1],["🐼","Panda pal","Finish 5 sets",n>=5],["🌸","Blossom","Finish 10 sets",n>=10],["⭐","Star learner","Earn 100 points",xp>=100],["🏆","HSK hero","Complete 50%",pct()>=50]].map(k=>`<div class="sticker ${k[3]?"on":""}"><span>${k[0]}</span><b>${k[1]}</b><small>${k[2]}</small></div>`).join("")}</div><div class="card" style="margin-top:14px">${n?Object.keys(st.fin).map(id=>`<div>${st.fin[id]>=0?"✅":""} ${nm(id)}: <b>${st.fin[id]}</b> correct</div>`).join(""):"Nothing finished yet, and that is totally fine. Pick any lesson to begin 🌸"}</div><p style="text-align:center"><button class="sec" id="rs">Reset progress</button></p>`;
   $("rs").onclick=()=>{if(confirm("Delete all saved progress?")){st={sc:{},fin:{}};save();render()}};
 }
 
@@ -328,11 +364,11 @@ function lesson(){
     if(t=="c")h+=`<div id="o"></div>`;
     if(t=="f")h+=`<div class="fill"><input id="in" autocomplete="off" aria-label="Your answer"><button class="pri" id="chk">Check</button></div>`;
     if(t=="r")h+=`<div class="ans zh" id="aw"></div><div class="cp zh" id="pool"></div><p><button class="pri" id="chk">Check</button> <button class="sec" id="clr">Reset</button></p>`;
-    h+=`</div><div class="fb" id="fb" aria-live="polite"></div>`;
+    h+=`</div><div class="fb" id="fb" aria-live="polite"></div><div class="tools">${t=="c"?`<small>Tip: press 1–${Math.min(4,q[2].length)} to answer, Enter to continue</small>`:"<small></small>"}<button class="ghost" id="skip" type="button">Skip for now</button></div>`;
   }else{
     const s=res.filter(Boolean).length;
     if(!(st.fin[cur]>=s)){st.fin[cur]=s;save()}
-    h+=`${s>=N*.85?`<div class="confetti">${conf()}</div>`:""}<div class="big">${s>=N*.85?"🎉":s>=N*.6?"👍":"🌱"}</div><div class="score">${s} / ${N}</div><p style="text-align:center">${s>=N*.85?"Wow, you're a star! Panda is dancing for you 🐼🎉":s>=N*.6?"Great job! Panda is proud of you 🌸 Check the ones you missed.":"Every try makes you stronger 🌱 Read the lesson again and try once more!"}</p><div class="nav"><button class="sec" id="rt">Try again</button>${u.next?`<button class="sec" id="nxu">${u.nextLabel}</button>`:""}<button class="pri" id="bk">Done</button></div>`;
+    h+=`${s>=N*.85?`<div class="confetti">${conf()}</div>`:""}<div class="big">${s>=N*.85?"🎉":s>=N*.6?"👍":"🌱"}</div><div class="score">${s} / ${N}</div><p style="text-align:center">${s>=N*.85?"Lovely work! You really know this part 🐼🎉":s>=N*.6?"Nice job! Have a quick look at the ones you missed 🌸":"Good try! Take another look at the lesson, then try again whenever you like 🌱"}</p><div class="nav"><button class="sec" id="rt">Try again</button>${u.next?`<button class="sec" id="nxu">${u.nextLabel}</button>`:""}<button class="pri" id="bk">Done</button></div>`;
   }
   h+=`</div>`;
   if(step<P+N)h+=`<div class="nav"><button class="sec" id="pv" ${step&&step<=P?"":"hidden"}>← Previous</button><button class="pri" id="nx" ${step>=P?"disabled":""}>${step==P-1?"Start practice →":step==P+N-1?"See results →":"Next →"}</button></div>`;
@@ -343,6 +379,7 @@ function lesson(){
   if($("bk"))$("bk").onclick=()=>{cur=null;render()};
   if($("nxu"))$("nxu").onclick=()=>{cur=u.next;step=0;res=[];render()};
   if($("rt"))$("rt").onclick=()=>{cache[cur]=null;res=[];step=unit(cur).pages.length;render()};
+  if($("skip"))$("skip").onclick=()=>{if(res[step-P]==null)res[step-P]=0;step++;render()};
   if(step>=P&&step<P+N)drill(step-P,u.qs[step-P]);
 }
 const GOOD=["Correct! 🌸","Great job! 🎉","Well done! ✨","Excellent! 💙"];
@@ -350,11 +387,11 @@ function drill(i,q){
   const fb=$("fb");let show;
   const fin=ok=>{
     if(res[i]==null){res[i]=ok?1:0;if(ok){st.sc[cur+":"+i]=1;save()}}
-    fb.textContent=ok?GOOD[i%4]:"Not quite. Answer: "+show;$("say").textContent=ok?CHEER[rnd(CHEER.length)]:OOPS[rnd(OOPS.length)];$("say").parentElement.classList.remove("hop");void $("say").parentElement.offsetWidth;$("say").parentElement.classList.add("hop");fb.style.color=ok?"var(--ok)":"var(--bad)";
-    $("area").classList.add("lock");if($("in"))$("in").disabled=true;$("nx").disabled=false;
+    fb.textContent=ok?GOOD[i%4]:"Not quite, but that is okay. Answer: "+show;$("say").textContent=ok?CHEER[rnd(CHEER.length)]:OOPS[rnd(OOPS.length)];$("say").parentElement.classList.remove("hop");void $("say").parentElement.offsetWidth;$("say").parentElement.classList.add("hop");fb.style.color=ok?"var(--ok)":"var(--bad)";
+    $("area").classList.add("lock");$("skip").hidden=true;if($("in"))$("in").disabled=true;$("nx").disabled=false;
   };
   if(q[0]=="c"){show=q[2][q[3]];
-    q[2].forEach(o=>{const x=document.createElement("button");x.className="o";x.textContent=o;
+    q[2].forEach((o,oi)=>{const x=document.createElement("button");x.className="o";x.dataset.k=oi+1;x.textContent=o;
       x.onclick=()=>{[...$("o").children].forEach(y=>{if(y.textContent==show)y.classList.add("ok");else if(y==x)y.classList.add("bad")});fin(o==show)};$("o").append(x)});
   }else if(q[0]=="f"){show=q[2].split("|")[0];
     $("chk").onclick=()=>fin(q[2].split("|").map(norm).includes(norm($("in").value)));
@@ -368,6 +405,7 @@ function drill(i,q){
     $("clr").onclick=()=>{pool=sh(q[2].map(w=>[w]));as=[];dr()};
   }
 }
+document.addEventListener("keydown",e=>{if(cur==null||e.target.tagName=="INPUT")return;if(e.key=="Enter"){const n=$("nx");if(n&&!n.disabled)n.click()}const k=+e.key;if(k>=1&&k<=4&&$("area")&&!$("area").classList.contains("lock")){const o=document.querySelectorAll("#o .o")[k-1];if(o)o.click()}});
 $("me").onclick=()=>{tab="p";cur=null;render()};
 render();
 </script>
