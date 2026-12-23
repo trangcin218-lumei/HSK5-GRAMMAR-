@@ -160,6 +160,13 @@ h2.pg{font-weight:600;font-size:1.7rem}.card h3{font-weight:500}
 button:focus-visible,input:focus-visible{outline:3px solid #9dbdf0;outline-offset:2px}
 .pandaw{padding-top:16px}.hello{top:-6px;left:140px}
 @media(max-width:700px){.hero .bl{width:44vw;opacity:.55}.fullhome .hero{min-height:300px}.fullhome .feats{margin-top:-40px}.top{gap:10px;padding:10px 14px}#nav{order:3;flex:1 0 100%;flex-wrap:nowrap;overflow-x:auto;padding-bottom:4px}#nav button{white-space:nowrap;flex:none}#me{margin-left:auto}body{font-size:16px}.o{padding:14px 14px 14px 52px}#nav button{padding:9px 14px}}
+
+.wc{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px 16px;margin:12px 0}
+.wh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}.hz{font-size:1.9rem;font-weight:700;color:var(--blue)}.py{color:var(--btn);font-weight:600;font-size:1.05rem}
+.tag{margin-left:auto;font-size:.78rem;background:var(--soft);color:var(--mute);padding:2px 10px;border-radius:999px}
+.mn{margin:2px 0 8px}.mn small{color:var(--mute);font-weight:500}
+.exs{background:#f3f8ff;border-radius:12px;padding:10px 14px}.exs .zh{font-size:1.2rem;line-height:1.7}.exs small{display:block;color:var(--mute);line-height:1.5}
+.exs mark{background:#dbe8fd;color:var(--blue);border-radius:6px;padding:0 3px}
 </style>
 </head>
 <body>
@@ -235,6 +242,7 @@ function vq(k){
 const SENT=uniq([...R.flatMap(r=>r[2].map(p=>p[0])),...D.map(d=>d[4])].flatMap(t=>t.split(/(?<=[。！？])/)).filter(s=>s.length>=6));
 function wq(k){
   const all=U.flatMap(s=>s.w),ws=U[k].w,C=[],A=[],B=[],E=[],F=[];
+  const C0=sh(ws.filter(x=>x[6])).slice(0,5).map(x=>mc(`Choose the word that best completes the sentence:<br>${b(x[6][0].replace(x[0],"____"))}<br><small>${x[6][2]}</small>`,x[0],ws.filter(y=>y[0].length==x[0].length).map(y=>y[0]).concat(ws.map(y=>y[0]))));
   sh(ws).forEach(x=>{
     const s=x[0].length>1&&SENT.find(t=>t.includes(x[0]));
     if(s)C.push(mc(`Choose the word that best completes the sentence:<br>${b(s.replace(x[0],"____"))}`,x[0],ws.filter(y=>y[0].length==x[0].length).map(y=>y[0]).concat(ws.map(y=>y[0]))));
@@ -244,7 +252,7 @@ function wq(k){
     if(x[5])E.push(mc(`The radical of the first character in ${b(x[0])} is:`,x[5],all.map(y=>y[5])));
     if(x[4])F.push(mc(`Which is the traditional form of ${b(x[0])}?`,x[4],all.map(y=>y[4])));
   });
-  const L=C.slice(0,3),src=[A,E,B,F,A,E];let i=0;
+  const L=[...C0,...C.slice(0,C0.length?0:3)],src=[A,E,B,F,A,E];let i=0;
   while(L.length<10&&i<60){const q=src[i%src.length].shift();if(q)L.push(q);i++}
   return L.slice(0,10);
 }
@@ -272,8 +280,16 @@ function unit(id){
   if(cache[id])return cache[id];
   const t=id[0],k=+id.slice(1);let u;
   if(t=="g"){const d=D[k];u={title:d[1],pages:[`<h3>Pattern</h3><div class="pat">${d[2]}</div>`,`<h3>How to use it</h3><ul>${d[3].split(/(?<=\.)\s+/).map(s=>`<li>${s}</li>`).join("")}</ul>`,`<h3>Example</h3><div class="ex"><div class="zh">${d[4]}</div><small>${d[5]}</small><small>${d[6]}</small></div>`],qs:gq(k)}}
-  else if(t=="v"){const w=U[k];u={title:vt(w),next:"w"+k,nextLabel:"Next: HSK 5 practice →",pages:[`<h3>${w.w.length} words in this lesson</h3><div class="tw"><table><tr><th>Word</th><th>Pinyin</th><th>Type</th><th>Meaning</th><th>Radical</th></tr>${w.w.map(x=>`<tr><td class="w">${x[0]}${x[4]?`<small>${x[4]}</small>`:""}</td><td class="p">${x[1]}</td><td class="x">${POS[x[3]]||x[3]}</td><td class="m">${x[2]}</td><td class="x zh">${x[5]}</td></tr>`).join("")}</table></div><p class="sub">Next you will answer 20 multiple-choice questions to check and recall these words.</p>`],qs:vq(k)}}
-  else if(t=="w"){const w=U[k];u={title:"HSK 5 practice · "+vt(w),pages:[`<h3>HSK 5-style practice</h3><p>Ten questions in the style of the exam: sentence completion, completing words, parts of speech, radicals and traditional forms for words from this lesson.</p>`],qs:wq(k)}}
+  else if(t=="v"){const w=U[k],E=w.w.filter(x=>x[6]),O=w.w.filter(x=>!x[6]);
+    const sm=m=>m.split("; ").slice(0,3).join("; ");
+    const card=x=>`<div class="wc"><div class="wh"><span class="hz zh">${x[0]}</span><span class="py">${x[1]}</span><span class="tag">${POS[x[3]]||x[3]||"word"}</span></div><div class="mn">${sm(x[2])}${x[4]?` <small>· traditional ${x[4]}</small>`:""}</div><div class="exs"><div class="zh">${x[6][0].replace(x[0],`<mark>${x[0]}</mark>`)}</div><small>${x[6][1]}</small><small>${x[6][2]}</small></div></div>`;
+    const tbl=a=>`<div class="tw"><table><tr><th>Word</th><th>Pinyin</th><th>Type</th><th>Meaning</th><th>Radical</th></tr>${a.map(x=>`<tr><td class="w">${x[0]}${x[4]?`<small>${x[4]}</small>`:""}</td><td class="p">${x[1]}</td><td class="x">${POS[x[3]]||x[3]}</td><td class="m">${sm(x[2])}</td><td class="x zh">${x[5]}</td></tr>`).join("")}</table></div>`;
+    const pages=[];
+    if(E.length)pages.push(`<h3>Key words with example sentences</h3><p class="sub">${E.length} important words from this lesson. Read each example aloud, then check the meaning.</p>${E.map(card).join("")}`);
+    if(O.length)pages.push(`<h3>${E.length?"More words in this lesson":w.w.length+" words"}</h3>${tbl(O)}`);
+    pages.push(`<h3>Ready to check yourself?</h3><p>You will answer 20 multiple-choice questions to recall these words. Take your time, there is no timer.</p>`);
+    u={title:vt(w),next:"w"+k,nextLabel:"Next: HSK 5 practice →",pages,qs:vq(k)}}
+  else if(t=="w"){const w=U[k];u={title:"HSK 5 practice · "+vt(w),pages:[`<h3>HSK 5-style practice</h3><p>Ten questions in the style of the exam: completing sentences from this lesson, completing words, parts of speech, radicals and traditional forms for words from this lesson.</p>`],qs:wq(k)}}
   else if(t=="x"){u={title:"Radicals · "+rgt(k),pages:[`<h3>${rgs(k).length} radicals</h3><div class="tw"><table><tr><th>Radical</th><th>Pinyin</th><th>Meaning</th><th>Examples</th></tr>${rgs(k).map(r=>`<tr><td class="w">${r.c}</td><td class="p">${r.py}</td><td class="m">${r.m}</td><td class="x zh">${r.ex.join(" ")}</td></tr>`).join("")}</table></div>`],qs:rq(k)}}
   else if(t=="t")u={title:"Mixed test · 20 questions",pages:[`<h3>Mixed HSK 5 test</h3><p>Twenty questions drawn from vocabulary, grammar, radicals and reading passages.</p>`],qs:tq()};
   else{const r=R[k];u={title:r[0]+" · "+r[1],pages:[],qs:r[2].map(p=>["c",p[1],p[2],p[3],p[0]])}}
@@ -330,7 +346,7 @@ function home(){
   const nav=`<svg width="0" height="0"></svg>`;
   $("view").innerHTML=`${defs}<div class="hero">${scene}<div class="petals">${Array.from({length:10},(_,i)=>`<i style="left:${8+i*9}%;animation-duration:${7+i%4*2}s;animation-delay:${i*.9}s"></i>`).join("")}</div><div class="ht"><h1>HSK5</h1><svg class="sw" viewBox="0 0 520 44"><path d="M10 30C150 12 380 6 510 14" stroke="url(#sw)" stroke-width="9" stroke-linecap="round" fill="none"/><path d="M190 40C290 30 370 30 440 34" stroke="#9db3e8" stroke-width="4" stroke-linecap="round" fill="none"/></svg><p>Learn Chinese · Go Further</p></div></div>
   <div class="feats">${F.map((f,i)=>`<div class="card feat"><svg class="ill" viewBox="0 0 125 90">${ill[i]}</svg><h3>${f[1]}</h3><p>${f[2]}</p><button class="pri" data-go="${f[0]}">${f[3]}</button></div>`).join("")}</div>
-  <div class="card banner">${bam("left:0")}${bam("right:0;transform:scaleX(-1)")}<div class="pandaw"><div class="hello">${hi()}</div>${panda}<div><h2>Keep going!</h2><p>Your Chinese journey starts here!</p>${st.last&&unit(st.last)?`<button class="go pri sm" data-id="${st.last}">Continue: ${unit(st.last).title} →</button>`:`<button class="go pri sm" data-id="v0">Start with Lesson 51 →</button>`}</div></div>
+  <div class="card banner">${bam("left:0")}${bam("right:0;transform:scaleX(-1)")}<div class="pandaw"><div class="hello">${hi()}</div>${panda}<div><h2>Keep going!</h2><p>Your Chinese journey starts here!</p>${st.last&&unit(st.last)?`<button class="go pri sm" data-id="${st.last}">Continue: ${unit(st.last).title} →</button>`:`<button class="go pri sm" data-id="v0">Start with Lesson 1 →</button>`}</div></div>
   <div class="prog"><div class="ring" style="--p:${pct()}"><span>${pct()}%</span></div><div style="flex:1"><b>Your Learning Progress</b><div class="pbar"><i style="width:${pct()}%"></i></div>🏆 Aim high. Reach HSK5!</div></div></div>`;
 }
 function gram(){
@@ -338,7 +354,7 @@ function gram(){
   $("view").innerHTML=`<h2 class="pg">Grammar by level</h2><p class="sub">Pick a point and take it one step at a time. Each has a short lesson and 15 practice questions.</p><div class="levels">${STAGES.map((s,i)=>`<div class="lvcol"><h3 style="--c:${C[i]}">${s}</h3>${D.map((d,k)=>d[0]==i?item("g"+k,d[1],"",15):"").join("")}</div>`).join("")}</div>`;
 }
 function vocab(){
-  $("view").innerHTML=`<h2 class="pg">Vocabulary by lesson</h2><p class="sub">Pick a lesson to begin. You will read the words first, then try 20 quick questions, and finish with 10 HSK 5-style ones.</p><div class="grid">${U.map((w,k)=>`<div class="ucard"><b>${w.n?"Lesson "+w.n:"Extra words"} <span class="zh">${w.zh}</span></b><span>${w.n?w.en+" · ":""}${w.w.length} words</span>${item("v"+k,"Learn + 20 MCQ","",20)}${item("w"+k,"HSK 5 practice","",10)}</div>`).join("")}</div>`;
+  $("view").innerHTML=`<h2 class="pg">Vocabulary by lesson</h2><p class="sub">Lessons 1–20 follow the 20 lessons of the HSK 5 coursebook. Each starts with key words and example sentences, then 20 quick questions, and ends with 10 HSK 5-style ones.</p><div class="grid">${U.map((w,k)=>`<div class="ucard"><b>${w.n?"Lesson "+w.n:"Extra words"} <span class="zh">${w.zh}</span></b><span>${w.n?w.en+" · ":""}${w.w.length} words</span>${item("v"+k,"Learn + 20 MCQ","",20)}${item("w"+k,"HSK 5 practice","",10)}</div>`).join("")}</div>`;
 }
 function radical(){
   $("view").innerHTML=`<h2 class="pg">Chinese Radicals</h2><p class="sub">Tap any radical to peek at its meaning, then practise a few at a time.</p><div class="card"><div class="rd" id="rd">Tap any radical below.</div>${RG.map((_,g)=>`<div class="rh">${rgt(g)}</div><div class="chips">${RL.map((r,i)=>RG[g].includes(r.s)?`<button class="rc" data-i="${i}" title="${r.m}">${r.c.split(" ")[0]}</button>`:"").join("")}</div>`).join("")}</div><h3 class="rh" style="margin-top:20px">Practice</h3><div class="grid">${RG.map((_,g)=>item("x"+g,rgt(g),rgs(g).length+" radicals",15)).join("")}</div>`;
